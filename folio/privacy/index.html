@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — FOLIO: Daily Mystery Almanac</title>
+<meta name="description" content="FOLIO: Daily Mystery Almanac is private by default. No accounts, no ads, no analytics or tracking. Your progress stays on your device and in your own iCloud.">
+<link rel="canonical" href="https://robertchilds.dev/folio/privacy/">
+<meta property="og:title" content="Privacy Policy — FOLIO: Daily Mystery Almanac">
+<meta property="og:description" content="No accounts, no ads, no tracking. Your progress stays on your device and in your own iCloud.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/folio/privacy/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/folio.png">
+<meta name="theme-color" content="#1A234E">
+<link rel="icon" type="image/png" href="/apps/icons/folio.png">
+<link rel="apple-touch-icon" href="/apps/icons/folio.png">
+<style>
+  :root {
+    --bg: #F6EFE0; --card: #FFFBF3; --text: #241E1A; --muted: #5E5348; --head: #1A234E;
+    --accent: #B83223; --on-accent: #FFFBF3; --accent-soft: #F1DFCB; --border: #E2D5BE;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10152E; --card: #1A234E; --text: #F6EFE0; --muted: #B9B2A4; --head: #F6EFE0;
+      --accent: #F07A69; --on-accent: #10152E; --accent-soft: #241D3A; --border: #2C3766;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(26,35,78,.22); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; letter-spacing: -0.005em; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 16px 0 4px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .glance { background: var(--head); color: #F6EFE0; border-radius: 16px; padding: 24px 26px; margin: 30px 0 34px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: var(--card); border: 1px solid var(--border); } }
+  .glance::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E2513F, #D13B2B 55%, #8F2117); opacity: .9; }
+  .glance h2 { color: #F6EFE0; font-size: 20px; margin-bottom: 12px; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; position: relative; z-index: 1; }
+  @media (min-width: 620px) { .glance ul { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
+  .glance li { margin: 0; padding-left: 26px; position: relative; font-size: 16px; }
+  .glance li::before { content: "\2715"; position: absolute; left: 0; top: 1px; color: #F07A69; font-weight: 700; }
+  .glance li.yes::before { content: "\2713"; color: #9FD3A8; }
+  .toc { margin: 0 0 30px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; font-size: 15px; }
+  .toc li { break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; scroll-margin-top: 16px; }
+  .path { font-weight: 600; }
+  .notice { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 30px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 6px 10px 4px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/folio.png" alt="" width="44" height="44"><span>FOLIO<small>Daily Mystery Almanac</small></span></div>
+    <nav class="pages" aria-label="FOLIO pages">
+      <a href="/folio/privacy/" class="active" aria-current="page">Privacy</a>
+      <a href="/folio/support/">Support</a>
+    </nav>
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Your casebook is yours alone.</h1>
+    <p class="lede">FOLIO is private by default. No account, no ads, no analytics, and no tracking. Here's exactly what happens with your data, in plain English.</p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+  </header>
+
+  <div class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title">At a glance</h2>
+    <ul>
+      <li>No account or sign-in</li>
+      <li>No personal data collected, sold, or shared</li>
+      <li>No third-party ads</li>
+      <li>No analytics, crash-reporting, or tracking SDKs</li>
+      <li class="yes">Progress stays on your device</li>
+      <li class="yes">Optional sync through your own iCloud</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#overview">Overview &amp; zero data collection</a></li>
+      <li><a href="#local-storage">Local storage &amp; widgets</a></li>
+      <li><a href="#icloud">iCloud sync &amp; daily cases</a></li>
+      <li><a href="#sensors">On-device sensors &amp; input</a></li>
+      <li><a href="#subscriptions">Subscriptions &amp; payments</a></li>
+      <li><a href="#shareplay">SharePlay Partner Cases</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#deleting">Deleting your data</a></li>
+      <li><a href="#contact">Changes &amp; contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="overview">
+    <h2><span class="num">1.</span>Overview &amp; Zero Data Collection</h2>
+    <p>FOLIO is designed to be private by default.</p>
+    <ul>
+      <li>We do <strong>not</strong> require account creation or sign-in.</li>
+      <li>We do <strong>not</strong> collect, sell, or share personal data.</li>
+      <li>We do <strong>not</strong> display third-party ads.</li>
+      <li>We do <strong>not</strong> include any third-party analytics, crash-reporting, or tracking SDKs. FOLIO's privacy manifest declares <code>NSPrivacyTracking = false</code>.</li>
+    </ul>
+  </section>
+
+  <section id="local-storage">
+    <h2><span class="num">2.</span>Local Storage &amp; Widgets</h2>
+    <p>Your puzzle progress, solved cases, streaks, struck-off clues, and Apple Pencil annotations are stored directly on your device using Apple's <code>UserDefaults</code> and an App Group container (<code>group.com.robertchilds.foliomystery</code>).</p>
+    <p>The App Group exists solely so FOLIO can share your current streak and daily case status with its Home Screen, Lock Screen, and StandBy widgets. That data never leaves your device through this container.</p>
+  </section>
+
+  <section id="icloud">
+    <h2><span class="num">3.</span>iCloud Sync &amp; Daily Case Delivery (CloudKit)</h2>
+    <p>FOLIO works offline-first. If you're signed into iCloud on your device, FOLIO uses Apple CloudKit (<code>iCloud.com.robertchilds.foliomystery</code>) in two ways:</p>
+    <ul>
+      <li><strong>Private iCloud Database:</strong> Syncs your case progress, attempt counts, and streaks across your own iPhone, iPhone Duo, and iPad. This data lives exclusively in your personal iCloud account and is inaccessible to the developer.</li>
+      <li><strong>Public iCloud Database:</strong> Downloads new daily mystery case files anonymously, without transmitting personal identifiers.</li>
+    </ul>
+    <p>If you aren't signed into iCloud, FOLIO keeps working with everything stored locally on your device.</p>
+  </section>
+
+  <section id="sensors">
+    <h2><span class="num">4.</span>On-Device Sensors &amp; Input (Hinge, Motion, Apple Pencil)</h2>
+    <p>FOLIO uses iPhone Duo hinge-angle data, device motion and tilt sensors (<code>CoreMotion</code>), and Apple Pencil input strictly in real time on your device to power interactive raking-light clues and dossier annotations.</p>
+    <p>Sensor and drawing data are never recorded, profiled, or transmitted off your device.</p>
+  </section>
+
+  <section id="subscriptions">
+    <h2><span class="num">5.</span>Subscriptions &amp; Payments (StoreKit 2)</h2>
+    <p>Optional <strong>FOLIO Almanac</strong> auto-renewable subscriptions are processed entirely by Apple through the App Store. We never receive or store your name, Apple Account, billing address, or payment card information.</p>
+  </section>
+
+  <section id="shareplay">
+    <h2><span class="num">6.</span>SharePlay Partner Cases</h2>
+    <p>If you choose to play a co-op Partner Case via Apple SharePlay (<code>GroupActivities</code>), only ephemeral in-game puzzle state (table stamps and deduction selections) is exchanged between participants over Apple's encrypted SharePlay session.</p>
+    <p>We do not operate chat servers, and we do not record audio, video, or session data.</p>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">7.</span>Children's Privacy</h2>
+    <p>Because FOLIO does not collect personal information from any user, we do not knowingly collect personal data from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+  </section>
+
+  <section id="deleting">
+    <h2><span class="num">8.</span>Deleting Your Data</h2>
+    <ul>
+      <li><strong>On your device:</strong> Delete all local data at any time by uninstalling FOLIO.</li>
+      <li><strong>In iCloud:</strong> To remove synced progress, go to <span class="path">iOS Settings &rarr; Apple Account &rarr; iCloud</span>, open your iCloud storage, select FOLIO, and delete its data.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">9.</span>Changes &amp; Contact</h2>
+    <p>If this policy changes, updates will be posted on this page with an updated effective date.</p>
+    <p>Questions about privacy? We're happy to help.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=FOLIO%20Privacy">Email FOLIO Support</a>
+    <a class="btn ghost" href="/folio/support/">FOLIO Support</a>
+    <p style="margin-top:12px"><strong>Email:</strong> poles_maned_1e@icloud.com</p>
+    <p>FOLIO is licensed under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard Terms of Use (EULA)</a>.</p>
+  </section>
+
+  <footer>
+    <p>FOLIO: Daily Mystery Almanac<br><a href="/folio/privacy/">Privacy Policy</a> &middot; <a href="/folio/support/">Support</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="/apps/">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOLIO: Daily Mystery Almanac | Robert Childs</title>
+<meta name="description" content="FOLIO: Daily Mystery Almanac is a daily mystery game for iPhone and iPad. Crack the cipher clasp, reveal hidden evidence under raking light, and solve a new case every morning, solo or with a friend over SharePlay.">
+<link rel="canonical" href="https://robertchilds.dev/folio/">
+<meta property="og:title" content="FOLIO: Daily Mystery Almanac">
+<meta property="og:description" content="A new mystery case file every morning. Examine the evidence, crack the clasp, seal your deduction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/folio/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/folio.png">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" type="image/png" href="/assets/logo-128.png">
+<link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app-page.css">
+<style>
+  /* Case file hero: an indigo folder with a cotton-paper dossier and a wax seal */
+  .dossier { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 4 / 4.6; }
+  .dossier .folder { position: absolute; inset: 6% 0 0 8%; border-radius: 6px 18px 18px 18px; background: linear-gradient(160deg, #26316a, #1A234E 60%, #131a3b); box-shadow: 0 24px 60px rgba(0,0,0,.55); transform: rotate(4deg); }
+  .dossier .folder::before { content: ""; position: absolute; left: 0; top: -22px; width: 42%; height: 26px; border-radius: 10px 10px 0 0; background: #26316a; }
+  .dossier .paper { position: absolute; inset: 0 10% 8% 0; border-radius: 4px; background: #F6EFE0; color: #241E1A; padding: 26px 26px 22px; transform: rotate(-3deg); box-shadow: 0 14px 34px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 10px; }
+  .dossier .paper small { font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8a7a68; }
+  .dossier .paper .no { font: 600 2.1rem/1 var(--serif); color: #1A234E; letter-spacing: -.01em; }
+  .dossier .paper .rule { height: 2px; background: #D13B2B; width: 48px; border-radius: 2px; margin: 2px 0 6px; }
+  .dossier .paper .ln { height: 8px; border-radius: 4px; background: rgba(36,30,26,.12); }
+  .dossier .paper .ln.s { width: 62%; }
+  .dossier .paper .ln.x { position: relative; width: 78%; }
+  .dossier .paper .ln.x::after { content: ""; position: absolute; left: -4px; right: -4px; top: 3px; height: 2px; background: #D13B2B; transform: rotate(-1deg); }
+  .dossier .paper .ln.m { width: 88%; }
+  .dossier .paper .foot { margin-top: auto; white-space: nowrap; font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8a7a68; }
+  .dossier .seal { position: absolute; right: -1%; bottom: 3%; width: 38%; aspect-ratio: 1; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 36% 32%, #ef6a57, #D13B2B 45%, #9a2418 80%); box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 -6px 12px rgba(0,0,0,.25); display: grid; place-items: center; }
+  .dossier .seal span { width: 72%; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,255,255,.28); display: grid; place-items: center; font: 600 clamp(2rem, 6vw, 2.9rem)/1 var(--serif); color: #fbe1db; text-shadow: 0 -1px 0 rgba(0,0,0,.25); }
+  @media (max-width: 600px) { .dossier { width: min(86%, 300px); } }
+</style>
+</head>
+<body style="--app:#d13b2b">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="app-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/apps/">Apps</a> / FOLIO</p>
+      <div class="app-hero">
+        <div>
+          <div class="app-id">
+            <img class="app-icon" src="/apps/icons/folio.png" alt="FOLIO app icon" width="84" height="84">
+            <div>
+              <div class="name">FOLIO: Daily Mystery Almanac</div>
+              <div class="meta">Games &middot; iPhone, iPad, iPhone Duo &middot; <span class="badge">Coming soon</span></div>
+            </div>
+          </div>
+          <h1>A new mystery <span class="grad-text">every morning.</span></h1>
+          <p class="sub">Open the day's case file, crack the cipher clasp, and turn the evidence toward the light to find what's hidden. Then seal your deduction in wax.</p>
+          <div class="app-cta">
+            <a class="btn btn-outline" href="#play">How to play</a>
+            <a class="btn btn-outline" href="/folio/support/">Support</a>
+          </div>
+          <p class="fine">Coming soon to the App Store. Free to start, with an optional FOLIO Almanac membership.</p>
+        </div>
+        <div class="dossier" aria-hidden="true">
+          <div class="folder"></div>
+          <div class="paper">
+            <small>Case file</small>
+            <div class="no">No. 042</div>
+            <div class="rule"></div>
+            <div class="ln m"></div>
+            <div class="ln x"></div>
+            <div class="ln s"></div>
+            <div class="ln m"></div>
+            <div class="ln x"></div>
+            <div class="foot">Daily Almanac</div>
+          </div>
+          <div class="seal"><span>F</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="facts">
+      <li><b>6:00 AM</b><span>new case drop, local time</span></li>
+      <li><b>3</b><span>free starter cases</span></li>
+      <li><b>0</b><span>accounts, ads or trackers</span></li>
+      <li><b>2</b><span>players for Partner Cases</span></li>
+    </ul>
+  </div>
+
+  <nav class="sec-nav" aria-label="On this page">
+    <div class="wrap">
+      <ul>
+        <li><a href="#play">How to play</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#almanac">Free vs Almanac</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#help">Support</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="play">
+      <p class="eyebrow">How to play</p>
+      <h2 class="section-title">Open the file. Find the truth.</h2>
+      <ol class="steps">
+        <li><div><b>Unlock the case.</b><span>Read the clue on the cloth cover slip and spin the three brass dials of the Micro-Cipher clasp. Or tap Skip Clasp and go straight in.</span></div></li>
+        <li><div><b>Work the evidence.</b><span>Study the floorplan, the logs and the notes. Strike off clues as you rule them out.</span></div></li>
+        <li><div><b>Look closer.</b><span>Some evidence only shows up under grazing light. Find the angle and the hidden detail appears.</span></div></li>
+        <li><div><b>Seal your deduction.</b><span>Press your answer into the wax-seal slots, keep your streak alive, and come back tomorrow for the next case.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="block" id="features">
+      <p class="eyebrow">Features</p>
+      <h2 class="section-title">Built like a real casebook</h2>
+      <p class="section-lede">Every case is meant to be handled, not just tapped through.</p>
+      <div class="cards">
+        <div class="card"><h3>Raking-light evidence</h3><p>Hidden clues appear when light grazes the page between 105&deg; and 125&deg;, clearest at 115&deg;.</p><ul><li>iPhone: tilt toward you, or scrub the Brass Lamp</li><li>iPad: drag the Brass Desk Lamp across the spread</li><li>iPhone Duo: fold to a 115&deg; book angle</li></ul></div>
+        <div class="card" style="--dot:#c9a86a"><h3>Micro-Cipher clasp</h3><p>Each case opens with a three-dial brass cipher. There's a fresh Micro-Cipher every day, and Skip Clasp is always there if you just want the case.</p></div>
+        <div class="card" style="--dot:#4a5bb8"><h3>Apple Pencil notes</h3><p>Switch on Annotate and mark up the dossier in freehand graphite, with Undo and Clear. Switch it off and tables work like normal again.</p></div>
+        <div class="card" style="--dot:#7b5cf0"><h3>Partner Cases on SharePlay</h3><p>Start a FaceTime call and split the case: the Host takes the Floorplan &amp; Physical Evidence, the Partner works the Steward's Log &amp; Cipher Notes. Stamps and deductions sync live.</p></div>
+        <div class="card" style="--dot:#2e9a5e"><h3>Widgets &amp; StandBy</h3><p>Keep your wax-seal streak, today's case and the countdown to the next drop on your Lock Screen, Home Screen or StandBy.</p></div>
+        <div class="card" style="--dot:var(--text)"><h3>Made for everyone</h3><p>Full VoiceOver support, including an Inspect Under Raking Light action that reads the hidden clue aloud, plus Dynamic Type and Reduce Motion.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="almanac">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-title">Free, or FOLIO Almanac</h2>
+      <p class="section-lede">Start with three free cases and the daily Micro-Cipher. FOLIO Almanac is an optional membership, billed by Apple, that you can cancel anytime.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">FOLIO Almanac</th></tr></thead>
+          <tbody>
+            <tr><td>Starter cases #042, #043 and #044</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Today's Micro-Cipher</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>The Vault</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+            <tr><td>Sunday Folios</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+            <tr><td>Join a friend's Partner Case</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Host Partner Cases</td><td class="no">Not included</td><td class="yes">Unlimited</td></tr>
+            <tr><td>Price</td><td>Free</td><td class="yes">$4.99 a month or $34.99 a year</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title">Common questions</h2>
+      <div class="faq">
+        <details><summary>Do I need an iPhone Duo?</summary><p>No. FOLIO plays on iPhone and iPad. On iPhone you tilt the phone or use the Brass Lamp to find the right light, and on iPad you drag the Brass Desk Lamp. iPhone Duo adds the option of folding the hinge to the angle.</p></details>
+        <details><summary>When does a new case arrive?</summary><p>Every morning at 6:00 AM, your local time. The widget shows a live countdown to the next one.</p></details>
+        <details><summary>Is it a subscription?</summary><p>Only if you want more. The starter cases, the daily Micro-Cipher and joining a friend's Partner Case are free. FOLIO Almanac is an optional membership at $4.99 a month or $34.99 a year.</p></details>
+        <details><summary>How do I restore my membership on a new device?</summary><ol><li>Tap the brass gear on the Front Desk to open Almanac Settings.</li><li>Tap Restore Purchases.</li><li>Use the same Apple Account you subscribed with.</li></ol></details>
+        <details><summary>Can I play with a friend?</summary><p>Yes. Start a FaceTime call and launch a Partner Case together over SharePlay. Almanac members can host as many sessions as they like, and friends join for free.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes. FOLIO works fully offline and syncs your progress in the background through your own iCloud when you're signed in.</p></details>
+      </div>
+    </section>
+
+    <section class="block" id="privacy">
+      <p class="eyebrow">Privacy</p>
+      <h2 class="section-title">Your casebook is yours alone</h2>
+      <div class="pfacts">
+        <div><b>No account</b><span>No sign-up, no login, no email.</span></div>
+        <div><b>No ads, no tracking</b><span>No analytics, crash-reporting or tracking SDKs.</span></div>
+        <div><b>Your progress</b><span>Saved on your device and synced through your own iCloud, which the developer can't see.</span></div>
+        <div><b>Sensors stay on device</b><span>Motion, hinge and Apple Pencil input are used live and never recorded or sent anywhere.</span></div>
+      </div>
+      <a class="text-link" href="/folio/privacy/">Read the privacy policy &rarr;</a>
+    </section>
+  </div>
+
+  <div class="wrap page-end" id="help">
+    <div class="help-box">
+      <div>
+        <h3>Need help with FOLIO?</h3>
+        <p>Stuck on a case or found a bug? Email <span class="mail">poles_maned_1e@icloud.com</span> with your device, iOS version and case number. Replies usually come within 1 to 2 business days.</p>
+      </div>
+      <a class="btn btn-light" href="/folio/support/">Support page</a>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+
+    <section class="block" aria-labelledby="more-title">
+      <p class="eyebrow">More apps</p>
+      <h2 class="section-title" id="more-title">Also from me</h2>
+      <ul class="more">
+        <li><a href="/duo-dash/"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="44" height="44"><div><b>Duo Dash</b><span>Two players, one phone</span></div></a></li>
+        <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
+        <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
+        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/apps/#eaves"><img class="app-icon" src="/apps/icons/eaves.svg" alt="" width="44" height="44"><div><b>Eaves</b><span>Home upkeep planner</span></div></a></li>
+        <li><a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <ul>
+      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#about">About</a></li>
+    </ul>
+    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+  </div>
+</footer>
+<script src="/assets/app-page.js"></script>
+</body>
+</html>
