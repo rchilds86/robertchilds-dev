@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — FOLIO: Daily Mystery Almanac</title>
+<meta name="description" content="Help for FOLIO: Daily Mystery Almanac. Raking-light reveals, the Micro-Cipher clasp, Apple Pencil notes, subscriptions, iCloud sync, widgets, SharePlay, and accessibility.">
+<link rel="canonical" href="https://robertchilds.dev/folio/support/">
+<meta property="og:title" content="Support — FOLIO: Daily Mystery Almanac">
+<meta property="og:description" content="Help, troubleshooting, and gameplay guides for iPhone Duo, iPhone, and iPad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/folio/support/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/folio.png">
+<meta name="theme-color" content="#1A234E">
+<link rel="icon" type="image/png" href="/apps/icons/folio.png">
+<link rel="apple-touch-icon" href="/apps/icons/folio.png">
+<style>
+  :root {
+    --bg: #F6EFE0; --card: #FFFBF3; --text: #241E1A; --muted: #5E5348; --head: #1A234E;
+    --accent: #B83223; --on-accent: #FFFBF3; --accent-soft: #F1DFCB; --border: #E2D5BE;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10152E; --card: #1A234E; --text: #F6EFE0; --muted: #B9B2A4; --head: #F6EFE0;
+      --accent: #F07A69; --on-accent: #10152E; --accent-soft: #241D3A; --border: #2C3766;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(26,35,78,.22); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+  ul, ol { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0; font-size: 18px; }
+  .contact { background: var(--head); color: #F6EFE0; border-radius: 16px; padding: 24px 26px; margin: 0 0 30px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .contact { background: var(--card); border: 1px solid var(--border); } }
+  .contact::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E2513F, #D13B2B 55%, #8F2117); opacity: .9; pointer-events: none; }
+  .contact h2 { color: #F6EFE0; margin-bottom: 6px; }
+  .contact p { color: #D9D1C1; font-size: 15.5px; position: relative; z-index: 1; }
+  .contact strong { color: #F6EFE0; }
+  .contact .email { font: 600 16px/1.4 var(--sans); color: #F6EFE0; overflow-wrap: anywhere; }
+  .btn { display: inline-block; background: #D13B2B; color: #FFFBF3; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 600; margin: 8px 0 14px; position: relative; z-index: 1; }
+  .btn:hover { background: #B83223; }
+  .tip { border-top: 1px solid rgba(246,239,224,.18); padding-top: 14px; margin-top: 4px; }
+  .jump { margin: 0 0 30px; }
+  .jump h2 { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .jump ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump li { margin: 0; }
+  .jump a { display: inline-block; text-decoration: none; color: var(--text); font-size: 14.5px; padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+  .jump a:hover { border-color: var(--accent); color: var(--accent); }
+  h2.faq-title { font-size: 24px; margin: 0 0 6px; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0 22px; margin-top: 12px; scroll-margin-top: 16px; }
+  details[open] { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+  summary { cursor: pointer; font-weight: 600; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; flex-shrink: 0; }
+  details[open] summary::after { content: "\2212"; }
+  .answer { padding-bottom: 20px; }
+  .answer h3 { font-size: 16px; margin: 14px 0 2px; color: var(--head); }
+  .device { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .device li { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
+  .device strong { display: block; color: var(--head); }
+  .angle { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .price { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .price div { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .price b { display: block; font: 600 22px/1.2 var(--serif); color: var(--head); }
+  .price span { color: var(--muted); font-size: 14px; }
+  .path { font-weight: 600; }
+  .legal { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 34px; }
+  .legal h2 { font-size: 19px; }
+  .legal ul { margin: 0; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/folio.png" alt="" width="44" height="44"><span>FOLIO<small>Daily Mystery Almanac</small></span></div>
+    <nav class="pages" aria-label="FOLIO pages">
+      <a href="/folio/privacy/">Privacy</a>
+      <a href="/folio/support/" class="active" aria-current="page">Support</a>
+    </nav>
+    <p class="eyebrow">Support</p>
+    <h1>FOLIO: Daily Mystery Almanac — Support</h1>
+    <p class="lede">Help, troubleshooting, and gameplay guides for iPhone Duo, iPhone, and iPad.</p>
+  </header>
+
+  <div class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Support</h2>
+    <p>Stuck on a case or something not working right? Send a note and I'll help you sort it out.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=FOLIO%20Support">Email FOLIO Support</a>
+    <p><strong>Email:</strong> <span class="email">poles_maned_1e@icloud.com</span><br>
+    <strong>Typical response time:</strong> within 1–2 business days</p>
+    <p class="tip"><strong>Tip for a faster fix:</strong> include your device model, iOS or iPadOS version, and the case number you're working on (for example, Case #042). Never send your Apple Account password or payment details.</p>
+  </div>
+
+  <nav class="jump" aria-labelledby="jump-title">
+    <h2 id="jump-title">Jump to a topic</h2>
+    <ul>
+      <li><a href="#raking-light">Raking-light reveal</a></li>
+      <li><a href="#cipher-clasp">Micro-Cipher clasp</a></li>
+      <li><a href="#apple-pencil">Apple Pencil notes</a></li>
+      <li><a href="#subscriptions">Subscriptions &amp; restore</a></li>
+      <li><a href="#sync">iCloud sync</a></li>
+      <li><a href="#widgets">Widgets &amp; StandBy</a></li>
+      <li><a href="#shareplay">SharePlay Partner Cases</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="faq-title">Quick-Start &amp; Gameplay FAQ</h2>
+
+  <details id="raking-light">
+    <summary>How does the Raking-Light reveal work?</summary>
+    <div class="answer">
+      <p>Every case hides physical evidence that only appears under grazing light between <span class="angle">105°</span> and <span class="angle">125°</span>, with peak clarity at <span class="angle">115°</span>.</p>
+      <ul class="device">
+        <li><strong>iPhone Duo</strong>Gently fold the hinge toward a comfortable <span class="angle">115°</span> book angle until you feel a subtle haptic click.</li>
+        <li><strong>iPhone</strong>Tilt your device slightly toward you, or tap the <b>Brass Lamp</b> button in the top toolbar to scrub the light angle manually with one hand.</li>
+        <li><strong>iPad</strong>Drag the <b>Brass Desk Lamp</b> handle across the spread, or use the Brass Lamp slider in the toolbar.</li>
+        <li><strong>VoiceOver &amp; Accessibility</strong>Focus the Center Trolley or Waiter's Notepad and trigger the custom <b>“Inspect Under Raking Light”</b> accessibility action to snap to <span class="angle">115°</span> and hear the full revealed clue.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details id="cipher-clasp">
+    <summary>How do I unlock the 3-dial Micro-Cipher clasp?</summary>
+    <div class="answer">
+      <p>Read the short printed clue on the cloth cover slip, then spin the three brass dials to match.</p>
+      <p>Prefer to get straight to the case? Tap <b>Skip Clasp</b> at any time to jump into the casebook.</p>
+    </div>
+  </details>
+
+  <details id="apple-pencil">
+    <summary>How do I annotate with Apple Pencil without accidentally tapping tables?</summary>
+    <div class="answer">
+      <p>Tap the <b>Annotate</b> toggle in the top toolbar, or double-tap or squeeze your Apple Pencil, to switch between normal dossier interaction and freehand graphite markup.</p>
+      <p>While annotating, use <b>Undo</b> and <b>Clear</b> to tidy up your notes. Switch the toggle off to go back to tapping tables and evidence.</p>
+    </div>
+  </details>
+
+  <details id="subscriptions">
+    <summary>How do Subscriptions, Free Cases, and Restore Purchases work?</summary>
+    <div class="answer">
+      <h3>Free for everyone</h3>
+      <p>Cases <b>#042</b>, <b>#043</b>, and <b>#044</b>, Today's Micro-Cipher, and joining SharePlay Partner Cases are all free.</p>
+      <h3>FOLIO Almanac Membership</h3>
+      <p>Unlocks The Vault, Sunday Folios, and SharePlay Partner Case hosting.</p>
+      <div class="price">
+        <div><b>$4.99</b><span>per month</span></div>
+        <div><b>$34.99</b><span>per year</span></div>
+      </div>
+      <h3>Restore on a new device</h3>
+      <p>Open <b>Almanac Settings</b> (the brass gear icon on the Front Desk) and tap <b>Restore Purchases</b>. Make sure you're signed into the same Apple Account you subscribed with.</p>
+      <h3>Change or cancel</h3>
+      <p>Tap <b>Manage Subscription</b> in Almanac Settings, or go to <span class="path">iOS Settings &rarr; Apple Account &rarr; Subscriptions</span>.</p>
+      <p>Subscriptions are billed by Apple. For refunds, visit <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+    </div>
+  </details>
+
+  <details id="sync">
+    <summary>Why isn't my progress syncing across devices?</summary>
+    <div class="answer">
+      <p>FOLIO works fully offline and syncs automatically in the background when you're signed into iCloud and iCloud is turned on for FOLIO.</p>
+      <ol>
+        <li>Check the sync status inside <b>Almanac Settings</b>.</li>
+        <li>Confirm each device is signed into the same Apple Account.</li>
+        <li>In <span class="path">iOS Settings &rarr; Apple Account &rarr; iCloud</span>, make sure iCloud Drive and FOLIO are enabled.</li>
+        <li>Give it a minute on Wi-Fi or cellular, then reopen FOLIO.</li>
+      </ol>
+      <p>Still out of sync? <a href="mailto:poles_maned_1e@icloud.com?subject=FOLIO%20Support%20-%20Sync">Email support</a> with the devices you're using.</p>
+    </div>
+  </details>
+
+  <details id="widgets">
+    <summary>How do StandBy and Lock Screen widgets work?</summary>
+    <div class="answer">
+      <p>Add the <b>FOLIO</b> widget to your Lock Screen, Home Screen, or iPhone Duo Off-Charge StandBy view to track:</p>
+      <ul>
+        <li>Your wax-seal streak.</li>
+        <li>Your active case status.</li>
+        <li>A live countdown to the next <b>6:00 AM</b> local case drop.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details id="shareplay">
+    <summary>How do SharePlay Partner Cases work?</summary>
+    <div class="answer">
+      <p>Start a FaceTime call and launch a Partner Case together:</p>
+      <ul>
+        <li>The <b>Host</b> investigates the <b>Floorplan &amp; Physical Evidence</b>.</li>
+        <li>The <b>Partner</b> works the <b>Steward's Log &amp; Cipher Notes</b>.</li>
+      </ul>
+      <p>Table stamps and wax-seal deductions sync in real time. Almanac Members can host unlimited sessions, and friends can join for free.</p>
+    </div>
+  </details>
+
+  <details id="accessibility">
+    <summary>Accessibility Support</summary>
+    <div class="answer">
+      <p>FOLIO is built to be played by everyone:</p>
+      <ul>
+        <li><b>VoiceOver:</b> full support across floorplan tables, clues, brass cipher dials, wax-seal slots, and raking-light reveals.</li>
+        <li><b>Dynamic Type:</b> text scales up through accessibility sizes (AX2).</li>
+        <li><b>Reduce Motion:</b> respected throughout the app.</li>
+      </ul>
+      <p>If something isn't working well with your assistive setup, please <a href="mailto:poles_maned_1e@icloud.com?subject=FOLIO%20Accessibility">let me know</a>.</p>
+    </div>
+  </details>
+
+  <div class="legal">
+    <h2>Legal</h2>
+    <ul>
+      <li><a href="/folio/privacy/">Privacy Policy</a></li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>FOLIO: Daily Mystery Almanac<br><a href="/folio/privacy/">Privacy Policy</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="mailto:poles_maned_1e@icloud.com?subject=FOLIO%20Support">Contact Support</a> &middot; <a href="/apps/">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+<script>
+  // Open the FAQ item a jump link or shared URL points to.
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+</script>
+</body>
+</html>
