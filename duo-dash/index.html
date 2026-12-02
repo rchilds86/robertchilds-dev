@@ -16,6 +16,18 @@
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
+<style>
+.issues{display:grid;gap:14px;margin-top:22px}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.issue-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 .74rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--line-strong)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--app)}
+.issue-where{font:600 .74rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.issue h3{font:600 1.35rem/1.2 var(--serif);margin:14px 0 8px}
+.issue p{margin:0 0 8px;color:var(--muted);line-height:1.55}
+.issue .issue-fix{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--text)}
+.issues-note{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
+</style>
 </head>
 <body style="--app:#c0392b">
 <a class="skip" href="#main">Skip to content</a>
@@ -78,6 +90,7 @@
         <li><a href="#screens">Screenshots</a></li>
         <li><a href="#holiday">Holiday Clash</a></li>
         <li><a href="#new">What's new</a></li>
+        <li><a href="#issues">Known issues</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#help">Support</a></li>
@@ -181,6 +194,21 @@
         <li><h3>1.1 <small>Nov 2026</small></h3><ul><li>Score Attack: chase your best in 9 minigames</li><li>Daily Dash: one free game a day</li><li>Game Center leaderboards, achievements, challenges and activities</li></ul></li>
         <li><h3>1.0 <small>Nov 2026</small></h3><ul><li>Launched on the App Store</li></ul></li>
       </ol>
+    </section>
+
+    <section class="block" id="issues">
+      <p class="eyebrow">Status</p>
+      <h2 class="section-title">Known issues</h2>
+      <p>Bugs I know about, and when they'll be fixed.</p>
+      <div class="issues">
+        <article class="issue">
+          <div class="issue-top"><span class="chip">Fix coming in 1.2.1</span><span class="issue-where">iPad &middot; Solo vs CPU</span></div>
+          <h3>Number Rush closes the app on iPad</h3>
+          <p>On iPad, starting Number Rush in Solo vs CPU can close Duo Dash as soon as the countdown begins. iPhone and iPhone Duo aren't affected, and every other minigame works normally.</p>
+          <p class="issue-fix"><b>Workaround:</b> pick a different minigame in Solo vs CPU until the update arrives later in December.</p>
+        </article>
+      </div>
+      <p class="issues-note">Last updated Dec 2, 2026. Found something else? Email <span class="mail">poles_maned_1e@icloud.com</span> with your device and iOS version.</p>
     </section>
 
     <section class="block" id="faq">
