@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Eaves: Home Upkeep</title>
+<meta name="description" content="Eaves: Home Upkeep is private by default. No accounts, no ads, no analytics or tracking. Your home data stays on your devices and in your own iCloud.">
+<link rel="canonical" href="https://robertchilds.dev/eaves/privacy/">
+<meta property="og:title" content="Privacy Policy — Eaves: Home Upkeep">
+<meta property="og:description" content="No accounts, no ads, no tracking. Your home data stays on your devices and in your own iCloud.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/eaves/privacy/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/eaves.png">
+<meta name="theme-color" content="#0F2A22">
+<link rel="icon" type="image/png" href="/apps/icons/eaves.png">
+<link rel="apple-touch-icon" href="/apps/icons/eaves.png">
+<style>
+  :root {
+    --bg: #F4F1EA; --card: #FFFFFF; --text: #0F2A22; --muted: #5E625B; --head: #0F2A22;
+    --accent: #8A5A0E; --on-accent: #FFFFFF; --accent-soft: #F6E7C8; --border: #E6E0D3;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A1D17; --card: #12302A; --text: #F4F1EA; --muted: #B4C2B9; --head: #F4F1EA;
+      --accent: #E0A33A; --on-accent: #0F2A22; --accent-soft: #1B3B31; --border: #24463A;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(15,42,34,.22); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; letter-spacing: -0.005em; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 16px 0 4px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .glance { background: #0F2A22; color: #F4F1EA; border-radius: 16px; padding: 24px 26px; margin: 30px 0 34px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: var(--card); border: 1px solid var(--border); } }
+  .glance::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #F0BC5E, #E0A33A 55%, #A9741D); opacity: .9; }
+  .glance h2 { color: #F4F1EA; font-size: 20px; margin-bottom: 12px; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; position: relative; z-index: 1; }
+  @media (min-width: 620px) { .glance ul { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
+  .glance li { margin: 0; padding-left: 26px; position: relative; font-size: 16px; }
+  .glance li::before { content: "\2715"; position: absolute; left: 0; top: 1px; color: #F08A68; font-weight: 700; }
+  .glance li.yes::before { content: "\2713"; color: #9FD3A8; }
+  .toc { margin: 0 0 30px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; font-size: 15px; }
+  .toc li { break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; scroll-margin-top: 16px; }
+  .path { font-weight: 600; }
+  .notice { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 30px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 6px 10px 4px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/eaves.png" alt="" width="44" height="44"><span>Eaves<small>Home Upkeep</small></span></div>
+    <nav class="pages" aria-label="Eaves pages">
+      <a href="/eaves/privacy/" class="active" aria-current="page">Privacy</a>
+      <a href="/eaves/support/">Support</a>
+    </nav>
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Your house is your business.</h1>
+    <p class="lede">Eaves is private by default. No account, no ads, no analytics, and no tracking. Here's exactly what happens with your data, in plain English.</p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+  </header>
+
+  <div class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title">At a glance</h2>
+    <ul>
+      <li>No account or sign-in</li>
+      <li>No personal data collected, sold, or shared</li>
+      <li>No third-party ads</li>
+      <li>No analytics, crash-reporting, or tracking SDKs</li>
+      <li class="yes">Your home data stays on your devices</li>
+      <li class="yes">Optional sync through your own iCloud</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#overview">Overview &amp; zero data collection</a></li>
+      <li><a href="#local-storage">What Eaves stores &amp; where</a></li>
+      <li><a href="#icloud">iCloud sync</a></li>
+      <li><a href="#camera">Camera, photos &amp; files</a></li>
+      <li><a href="#notifications">Reminders</a></li>
+      <li><a href="#purchases">Eaves Pro &amp; payments</a></li>
+      <li><a href="#sharing">The home report &amp; sharing</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#deleting">Deleting your data</a></li>
+      <li><a href="#contact">Changes &amp; contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="overview">
+    <h2><span class="num">1.</span>Overview &amp; Zero Data Collection</h2>
+    <p>Eaves is designed to be private by default.</p>
+    <ul>
+      <li>We do <strong>not</strong> require account creation or sign-in.</li>
+      <li>We do <strong>not</strong> collect, sell, or share personal data. The developer has no server and never receives your information.</li>
+      <li>We do <strong>not</strong> display third-party ads.</li>
+      <li>We do <strong>not</strong> include any third-party analytics, crash-reporting, or tracking SDKs. Eaves's privacy manifest declares <code>NSPrivacyTracking = false</code>.</li>
+    </ul>
+  </section>
+
+  <section id="local-storage">
+    <h2><span class="num">2.</span>What Eaves Stores &amp; Where</h2>
+    <p>Everything you add to Eaves is stored on your device: your homes and their setup answers, areas, appliances and their details (brand, model, serial number, install and warranty dates), maintenance tasks, completed jobs with any costs and notes, and any photos, receipts, or manuals you attach.</p>
+    <p>This data lives in an App Group container on your device (<code>group.com.robert.HomeUpkeep</code>), so Eaves's Home Screen and Lock Screen widgets can show your next task. A few simple settings, such as which home is selected and whether Eaves Pro is unlocked, are kept in <code>UserDefaults</code>. None of it leaves your device except through your own iCloud, described below.</p>
+  </section>
+
+  <section id="icloud">
+    <h2><span class="num">3.</span>iCloud Sync (CloudKit)</h2>
+    <p>If you're signed into iCloud, Eaves syncs your data across your own iPhone, iPad, and Mac using your <strong>private iCloud database</strong> through Apple CloudKit (<code>iCloud.com.robert.HomeUpkeep</code>). This data lives in your personal iCloud account, and the developer cannot access it.</p>
+    <p>Eaves does not use a public database and does not upload anything to any other server. If you aren't signed into iCloud, Eaves keeps working with everything stored on your device.</p>
+  </section>
+
+  <section id="camera">
+    <h2><span class="num">4.</span>Camera, Photos &amp; Files</h2>
+    <ul>
+      <li><strong>Label scanner:</strong> When you scan an appliance label, Eaves uses Apple's VisionKit to read the text on your device. Camera frames are never saved, recorded, or sent anywhere. Only the details you choose to keep (such as the model and serial number) are saved to the item.</li>
+      <li><strong>Photos:</strong> Eaves only saves a photo when you choose one yourself, for an item, a completed job, or an attachment. It's stored with your data as described above.</li>
+      <li><strong>Documents and files:</strong> Receipts and manuals you scan or import are stored with the item they belong to, on your device and in your own iCloud.</li>
+    </ul>
+    <p>You can turn off camera or photo access at any time in <span class="path">iOS Settings &rarr; Eaves</span>.</p>
+  </section>
+
+  <section id="notifications">
+    <h2><span class="num">5.</span>Reminders</h2>
+    <p>Reminders are local notifications scheduled on your device. Eaves doesn't use a push notification server, and it never sends marketing messages. You can turn reminders off in Eaves's Settings or in <span class="path">iOS Settings &rarr; Notifications &rarr; Eaves</span>.</p>
+  </section>
+
+  <section id="purchases">
+    <h2><span class="num">6.</span>Eaves Pro &amp; Payments (StoreKit 2)</h2>
+    <p>The optional one-time <strong>Eaves Pro</strong> purchase is processed entirely by Apple through the App Store. We never receive or store your name, Apple Account, billing address, or payment card information.</p>
+    <p>Eaves checks your purchase status on your device with StoreKit so it knows which features to unlock. That check happens between your device and Apple.</p>
+  </section>
+
+  <section id="sharing">
+    <h2><span class="num">7.</span>The Home Report &amp; Sharing</h2>
+    <p>The home report PDF and anything else you share from Eaves is created on your device and sent through Apple's share sheet only to the apps and people you pick. Eaves does not upload or keep a copy.</p>
+    <p>Support emails you send are handled through your own email app, and we only use what you send to answer your question.</p>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">8.</span>Children's Privacy</h2>
+    <p>Because Eaves does not collect personal information from any user, we do not knowingly collect personal data from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+  </section>
+
+  <section id="deleting">
+    <h2><span class="num">9.</span>Deleting Your Data</h2>
+    <ul>
+      <li><strong>One home:</strong> In Eaves, open <span class="path">Settings &rarr; your home &rarr; Delete home</span>. This removes that home and everything in it from your device and from every device signed into your iCloud.</li>
+      <li><strong>On your device:</strong> Uninstalling Eaves deletes everything stored locally on that device.</li>
+      <li><strong>In iCloud:</strong> To remove synced data, go to <span class="path">iOS Settings &rarr; Apple Account &rarr; iCloud</span>, open your iCloud storage, select Eaves, and delete its data.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">10.</span>Changes &amp; Contact</h2>
+    <p>If this policy changes, updates will be posted on this page with an updated effective date.</p>
+    <p>Questions about privacy? We're happy to help.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=Eaves%20Privacy">Email Eaves Support</a>
+    <a class="btn ghost" href="/eaves/support/">Eaves Support</a>
+    <p style="margin-top:12px"><strong>Email:</strong> poles_maned_1e@icloud.com</p>
+    <p>Eaves is licensed under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard Terms of Use (EULA)</a>.</p>
+  </section>
+
+  <footer>
+    <p>Eaves: Home Upkeep<br><a href="/eaves/">About Eaves</a> &middot; <a href="/eaves/support/">Support</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="/apps/">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>

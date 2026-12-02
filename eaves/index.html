@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eaves: Home Upkeep | Robert Childs</title>
+<meta name="description" content="Eaves: Home Upkeep is a private home maintenance planner for iPhone, iPad and Mac. Answer six questions to build your plan, scan appliance labels, get reminded on the right day, and keep a record of everything you've done. No account, and Pro is a one-time purchase.">
+<link rel="canonical" href="https://robertchilds.dev/eaves/">
+<meta property="og:title" content="Eaves: Home Upkeep">
+<meta property="og:description" content="Your whole house, on one plan. See what needs attention, get reminded on the right day, and keep a record of everything you've done.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/eaves/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/eaves.png">
+<meta name="theme-color" content="#0f2a22">
+<link rel="icon" type="image/png" href="/assets/logo-128.png">
+<link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app-page.css">
+<style>
+  /* House-map hero: the app's Today screen drawing, with pins on what needs attention */
+  .housecard { position: relative; justify-self: center; width: min(100%, 400px); border-radius: 30px; background: #0F2A22; padding: 26px 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45); color: #F4F1EA; }
+  .housecard small { display: block; font: 600 .68rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #9DBBA9; }
+  .housecard .hl { font: 800 1.7rem/1.06 var(--sans); letter-spacing: -.03em; margin: 10px 0 14px; }
+  .housecard .hl span { display: block; color: #E0A33A; }
+  .housecard svg { display: block; width: 100%; height: auto; }
+  .housecard ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .housecard li { display: flex; align-items: center; gap: 10px; background: rgba(244,241,234,.06); border-radius: 14px; padding: 9px 12px; font-size: .9rem; }
+  .housecard li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 .72rem/1 var(--sans); font-style: normal; color: #0F2A22; flex: none; }
+  .housecard li em { margin-left: auto; font-style: normal; font-size: .78rem; font-weight: 700; color: #F08A68; }
+  .housecard li em.due { color: #E0A33A; }
+  @media (max-width: 600px) { .housecard { width: min(92%, 360px); } }
+</style>
+</head>
+<body style="--app:#c08a2e">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="app-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/apps/">Apps</a> / Eaves</p>
+      <div class="app-hero">
+        <div>
+          <div class="app-id">
+            <img class="app-icon" src="/apps/icons/eaves.png" alt="Eaves app icon" width="84" height="84">
+            <div>
+              <div class="name">Eaves: Home Upkeep</div>
+              <div class="meta">Lifestyle &middot; iPhone, iPad, Mac &middot; <span class="badge">TestFlight beta</span></div>
+            </div>
+          </div>
+          <h1>Your whole house, <span class="grad-text">on one plan.</span></h1>
+          <p class="sub">See what needs attention at a glance, get reminded on the right day, and keep a record of every filter, flush and tune-up. No account, nothing to subscribe to.</p>
+          <div class="app-cta">
+            <a class="btn btn-outline" href="#how">How it works</a>
+            <a class="btn btn-outline" href="/eaves/support/">Support</a>
+          </div>
+          <p class="fine">Coming soon to the App Store. Free to start, with Eaves Pro as a one-time purchase. Requires iOS 26, iPadOS 26 or macOS 26 or later.</p>
+        </div>
+        <div class="housecard" role="img" aria-label="The Eaves Today screen: a drawing of a house with numbered pins on the air handler, smoke detectors, dishwasher and water heater, and a list of the four tasks they match.">
+          <small>Today &middot; Our house</small>
+          <div class="hl">Two overdue,<span>two this week.</span></div>
+          <svg viewBox="0 0 342 196" aria-hidden="true">
+            <g fill="none" stroke="#9DBBA9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 180H334" stroke-opacity=".45"/>
+              <path d="M40 180V90M220 180V90M40 90H220"/>
+              <path d="M28 92L130 30L232 92"/>
+              <path d="M170 54V38H184V62"/>
+              <path d="M40 134H220" stroke-opacity=".75"/>
+              <path d="M130 134V180M150 90V134" stroke-opacity=".5"/>
+              <path d="M216 116L268 98L322 116M318 116V180M220 114H318"/>
+              <rect x="236" y="142" width="58" height="38" rx="2" stroke-opacity=".75"/>
+              <path d="M236 151H294M236 160H294M236 169H294" stroke-opacity=".35"/>
+              <rect x="58" y="102" width="28" height="20" rx="2" stroke-opacity=".75"/>
+              <rect x="176" y="102" width="28" height="20" rx="2" stroke-opacity=".75"/>
+              <rect x="76" y="146" width="22" height="16" rx="2" stroke-opacity=".75"/>
+              <path d="M104 180V150H122V180" stroke-opacity=".75"/>
+              <path d="M136 180V172H144V164H152V156H160V148H168V140H176V134" stroke-opacity=".55"/>
+              <rect x="104" y="104" width="24" height="26" rx="3"/>
+              <circle cx="116" cy="117" r="6"/>
+              <path d="M186 135a6 4 0 0 0 12 0"/>
+              <rect x="48" y="158" width="20" height="22" rx="2"/>
+              <rect x="298" y="146" width="14" height="32" rx="6"/>
+            </g>
+            <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+              <circle cx="139" cy="112" r="15" fill="#F08A68" fill-opacity=".2"/><circle cx="139" cy="112" r="10" fill="#F08A68"/><text x="139" y="116" fill="#0F2A22">1</text>
+              <circle cx="192" cy="152" r="15" fill="#F08A68" fill-opacity=".2"/><circle cx="192" cy="152" r="10" fill="#F08A68"/><text x="192" y="156" fill="#0F2A22">2</text>
+              <circle cx="58" cy="144" r="10" fill="#E0A33A"/><text x="58" y="148" fill="#0F2A22">3</text>
+              <circle cx="305" cy="132" r="10" fill="#E0A33A"/><text x="305" y="136" fill="#0F2A22">4</text>
+            </g>
+          </svg>
+          <ul aria-hidden="true">
+            <li><i style="background:#F08A68">1</i>Replace HVAC filter<em>6 days late</em></li>
+            <li><i style="background:#E0A33A">4</i>Flush water heater<em class="due">Sat</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="facts">
+      <li><b>6</b><span>questions to build your plan</span></li>
+      <li><b>40+</b><span>maintenance tasks it knows</span></li>
+      <li><b>1</b><span>reminder a day, at most</span></li>
+      <li><b>0</b><span>accounts, ads or trackers</span></li>
+    </ul>
+  </div>
+
+  <nav class="sec-nav" aria-label="On this page">
+    <div class="wrap">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#help">Support</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="how">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Two minutes to a full plan.</h2>
+      <ol class="steps">
+        <li><div><b>Tell it about your house.</b><span>Pick your house shape, then tap through six quick screens: how you heat and cool, your water heater, what's in the kitchen and laundry, what's outside, and your safety gear.</span></div></li>
+        <li><div><b>Get a plan that fits.</b><span>Eaves builds a maintenance plan for your answers and spreads the first due dates out, so you start with nothing overdue and just a few things this week.</span></div></li>
+        <li><div><b>Scan your appliances.</b><span>Point the camera at a rating plate and Eaves reads the brand, model, serial number and date for you. You check it, then save.</span></div></li>
+        <li><div><b>Do it, log it, forget it.</b><span>Swipe a task done and Eaves moves it to the next due date. Add what it cost and who did it, and it all builds into a history of your home.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="block" id="features">
+      <p class="eyebrow">Features</p>
+      <h2 class="section-title">Made for the way houses actually work</h2>
+      <p class="section-lede">Not another to-do list. Eaves knows what your house needs and when.</p>
+      <div class="cards">
+        <div class="card"><h3>Your house, at a glance</h3><p>Today shows a drawing of your home with numbered pins on whatever needs attention, matched to the task list below it.</p></div>
+        <div class="card" style="--dot:#F08A68"><h3>The year dial</h3><p>Plan shows the whole year as a ring of seasons, with every seasonal task on it and a needle for today. Tap a season to see what's left before it ends.</p></div>
+        <div class="card" style="--dot:#2f6b55"><h3>Label scanner</h3><p>Reads model and serial numbers straight off the label, on your device. On a Mac, drop in a photo of the label instead.</p><ul><li>Fills in the brand and date too</li><li>Suggests the kind of appliance</li><li>Every field stays editable</li></ul></div>
+        <div class="card" style="--dot:#E0A33A"><h3>Reminders that respect you</h3><p>One notification a day at most, on the day something's due. Jobs you usually hire out get a heads-up two weeks early, so there's time to book someone.</p></div>
+        <div class="card" style="--dot:#8FA9B8"><h3>History and the home report</h3><p>See what you spent on the house this year and every job you've done. With Pro, export a PDF of every system, warranty and repair for a buyer or an insurer.</p></div>
+        <div class="card" style="--dot:var(--text)"><h3>Age and warranties</h3><p>Each appliance shows how old it is against its typical replacement window, and Eaves warns you before a warranty runs out.</p></div>
+        <div class="card" style="--dot:#9DBBA9"><h3>Widgets</h3><p>Keep the next task and the house map on your Home Screen and Lock Screen, and mark things done right from the widget.</p></div>
+        <div class="card" style="--dot:#5E625B"><h3>iPhone, iPad and Mac</h3><p>Everything syncs through your own iCloud, so the same plan is on every device you own.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-title">Free to start. Pro is paid for once.</h2>
+      <p class="section-lede">The plan, reminders, scanner and history are free. Eaves Pro removes the limits and adds the extras, for a single one-time purchase. No subscription.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Eaves Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Setup, your maintenance plan and the year dial</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Reminders, widgets and the label scanner</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>History and spending</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Homes</td><td>1 active home</td><td class="yes">Unlimited</td></tr>
+            <tr><td>Items in your inventory</td><td>10</td><td class="yes">Unlimited</td></tr>
+            <tr><td>Receipts and manuals on any item</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+            <tr><td>The home report PDF</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+            <tr><td>Price</td><td>Free</td><td class="yes">$9.99 once, with Family Sharing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice"><b>Moving house?</b> Mark your old home as a past home and set up the new one. Past homes don't count toward the free limit, and their history and report stay available.</p>
+    </section>
+
+    <section class="block" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title">Common questions</h2>
+      <div class="faq">
+        <details><summary>Do I need an account?</summary><p>No. There's no sign-up, login or email. Eaves keeps your data on your devices and syncs it through your own iCloud.</p></details>
+        <details><summary>Is it a subscription?</summary><p>No. Eaves is free to start, and Eaves Pro is a one-time $9.99 purchase that unlocks unlimited homes and items, receipts and manuals, and the home report. Family Sharing is included.</p></details>
+        <details><summary>Where do the maintenance intervals come from?</summary><p>From published guidance where it exists, such as ENERGY STAR for heating and cooling, the EPA and CDC for wells and septic systems, the NFPA and U.S. Fire Administration for smoke alarms, chimneys and dryer vents, and appliance manufacturers' manuals. They're general guidance: your own manual always comes first, and you can change any task to fit your home.</p></details>
+        <details><summary>Will it nag me with notifications?</summary><p>No. You get at most one reminder a day, on the day something is due, plus a two-week heads-up for jobs you usually hire out. Nothing else, and no marketing.</p></details>
+        <details><summary>Can my partner use it too?</summary><p>Eaves Pro is covered by Family Sharing, so your family doesn't pay twice. For now, each person's homes live in their own iCloud, so two people each set up their own copy.</p></details>
+        <details><summary>What happens when I move?</summary><p>In Settings, open your home and choose "I moved out of this home." It becomes a past home with its history and report intact, its reminders stop, and you can set up your new house.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes. Everything works offline and syncs in the background when you're signed in to iCloud.</p></details>
+      </div>
+    </section>
+
+    <section class="block" id="privacy">
+      <p class="eyebrow">Privacy</p>
+      <h2 class="section-title">Your house is your business</h2>
+      <div class="pfacts">
+        <div><b>No account</b><span>No sign-up, no login, no email.</span></div>
+        <div><b>No ads, no tracking</b><span>No analytics, crash-reporting or tracking SDKs.</span></div>
+        <div><b>Your data</b><span>Saved on your device and synced through your own iCloud, which the developer can't see.</span></div>
+        <div><b>Camera stays on device</b><span>Labels are read on your device, and camera frames are never saved or sent anywhere.</span></div>
+      </div>
+      <a class="text-link" href="/eaves/privacy/">Read the privacy policy &rarr;</a>
+    </section>
+  </div>
+
+  <div class="wrap page-end" id="help">
+    <div class="help-box">
+      <div>
+        <h3>Need help with Eaves?</h3>
+        <p>Something not working, or a task that doesn't fit your house? Email <span class="mail">poles_maned_1e@icloud.com</span> with your device and iOS version. Replies usually come within 1 to 2 business days.</p>
+      </div>
+      <a class="btn btn-light" href="/eaves/support/">Support page</a>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+
+    <section class="block" aria-labelledby="more-title">
+      <p class="eyebrow">More apps</p>
+      <h2 class="section-title" id="more-title">Also from me</h2>
+      <ul class="more">
+        <li><a href="/duo-dash/"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="44" height="44"><div><b>Duo Dash</b><span>Two players, one phone</span></div></a></li>
+        <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
+        <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
+        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
+        <li><a href="/folio/"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="44" height="44"><div><b>FOLIO</b><span>A daily mystery case</span></div></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <ul>
+      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#about">About</a></li>
+    </ul>
+    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+  </div>
+</footer>
+<script src="/assets/app-page.js"></script>
+</body>
+</html>
