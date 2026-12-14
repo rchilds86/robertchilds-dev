@@ -17,18 +17,9 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
 <style>
-  /* House-map hero: the app's Today screen drawing, with pins on what needs attention */
-  .housecard { position: relative; justify-self: center; width: min(100%, 400px); border-radius: 30px; background: #0F2A22; padding: 26px 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45); color: #F4F1EA; }
-  .housecard small { display: block; font: 600 .68rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #9DBBA9; }
-  .housecard .hl { font: 800 1.7rem/1.06 var(--sans); letter-spacing: -.03em; margin: 10px 0 14px; }
-  .housecard .hl span { display: block; color: #E0A33A; }
-  .housecard svg { display: block; width: 100%; height: auto; }
-  .housecard ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-  .housecard li { display: flex; align-items: center; gap: 10px; background: rgba(244,241,234,.06); border-radius: 14px; padding: 9px 12px; font-size: .9rem; }
-  .housecard li i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 .72rem/1 var(--sans); font-style: normal; color: #0F2A22; flex: none; }
-  .housecard li em { margin-left: auto; font-style: normal; font-size: .78rem; font-weight: 700; color: #F08A68; }
-  .housecard li em.due { color: #E0A33A; }
-  @media (max-width: 600px) { .housecard { width: min(92%, 360px); } }
+  /* The Eaves screenshots already carry their own phone frame, so drop the extra bezel */
+  .phones img { border: 0; border-radius: 26px; }
+  .gallery img { border-radius: 18px; }
 </style>
 </head>
 <body style="--app:#c08a2e">
@@ -66,42 +57,9 @@
           </div>
           <p class="fine">Coming soon to the App Store. Free to start, with Eaves Pro as a one-time purchase. Requires iOS 26, iPadOS 26 or macOS 26 or later.</p>
         </div>
-        <div class="housecard" role="img" aria-label="The Eaves Today screen: a drawing of a house with numbered pins on the air handler, smoke detectors, dishwasher and water heater, and a list of the four tasks they match.">
-          <small>Today &middot; Our house</small>
-          <div class="hl">Two overdue,<span>two this week.</span></div>
-          <svg viewBox="0 0 342 196" aria-hidden="true">
-            <g fill="none" stroke="#9DBBA9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 180H334" stroke-opacity=".45"/>
-              <path d="M40 180V90M220 180V90M40 90H220"/>
-              <path d="M28 92L130 30L232 92"/>
-              <path d="M170 54V38H184V62"/>
-              <path d="M40 134H220" stroke-opacity=".75"/>
-              <path d="M130 134V180M150 90V134" stroke-opacity=".5"/>
-              <path d="M216 116L268 98L322 116M318 116V180M220 114H318"/>
-              <rect x="236" y="142" width="58" height="38" rx="2" stroke-opacity=".75"/>
-              <path d="M236 151H294M236 160H294M236 169H294" stroke-opacity=".35"/>
-              <rect x="58" y="102" width="28" height="20" rx="2" stroke-opacity=".75"/>
-              <rect x="176" y="102" width="28" height="20" rx="2" stroke-opacity=".75"/>
-              <rect x="76" y="146" width="22" height="16" rx="2" stroke-opacity=".75"/>
-              <path d="M104 180V150H122V180" stroke-opacity=".75"/>
-              <path d="M136 180V172H144V164H152V156H160V148H168V140H176V134" stroke-opacity=".55"/>
-              <rect x="104" y="104" width="24" height="26" rx="3"/>
-              <circle cx="116" cy="117" r="6"/>
-              <path d="M186 135a6 4 0 0 0 12 0"/>
-              <rect x="48" y="158" width="20" height="22" rx="2"/>
-              <rect x="298" y="146" width="14" height="32" rx="6"/>
-            </g>
-            <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="800" text-anchor="middle">
-              <circle cx="139" cy="112" r="15" fill="#F08A68" fill-opacity=".2"/><circle cx="139" cy="112" r="10" fill="#F08A68"/><text x="139" y="116" fill="#0F2A22">1</text>
-              <circle cx="192" cy="152" r="15" fill="#F08A68" fill-opacity=".2"/><circle cx="192" cy="152" r="10" fill="#F08A68"/><text x="192" y="156" fill="#0F2A22">2</text>
-              <circle cx="58" cy="144" r="10" fill="#E0A33A"/><text x="58" y="148" fill="#0F2A22">3</text>
-              <circle cx="305" cy="132" r="10" fill="#E0A33A"/><text x="305" y="136" fill="#0F2A22">4</text>
-            </g>
-          </svg>
-          <ul aria-hidden="true">
-            <li><i style="background:#F08A68">1</i>Replace HVAC filter<em>6 days late</em></li>
-            <li><i style="background:#E0A33A">4</i>Flush water heater<em class="due">Sat</em></li>
-          </ul>
+        <div class="phones" aria-hidden="true">
+          <img src="/eaves/img/today.jpg" alt="" width="540" height="1174">
+          <img src="/eaves/img/scanner.jpg" alt="" width="540" height="1174">
         </div>
       </div>
     </div>
@@ -121,6 +79,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
@@ -154,6 +113,19 @@
         <div class="card" style="--dot:var(--text)"><h3>Age and warranties</h3><p>Each appliance shows how old it is against its typical replacement window, and Eaves warns you before a warranty runs out.</p></div>
         <div class="card" style="--dot:#9DBBA9"><h3>Widgets</h3><p>Keep the next task and the house map on your Home Screen and Lock Screen, and mark things done right from the widget.</p></div>
         <div class="card" style="--dot:#5E625B"><h3>iPhone, iPad and Mac</h3><p>Everything syncs through your own iCloud, so the same plan is on every device you own.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <p class="eyebrow">Screenshots</p>
+      <h2 class="section-title">Take a look</h2>
+      <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+        <figure><img src="/eaves/img/today.jpg" alt="The Today screen: a drawing of the house with numbered pins on what needs attention, above the Up next list" width="540" height="1174" loading="lazy"><figcaption>Today<span>Your house at a glance</span></figcaption></figure>
+        <figure><img src="/eaves/img/scanner.jpg" alt="The label scanner reading a washer rating plate and finding the brand, model, serial number and date" width="540" height="1174" loading="lazy"><figcaption>Label scanner<span>Scan the label, skip the typing</span></figcaption></figure>
+        <figure><img src="/eaves/img/appliance.jpg" alt="A water heater page showing its age against the typical replacement window, its warranty and its maintenance tasks" width="540" height="1174" loading="lazy"><figcaption>Every appliance<span>Know how old everything is</span></figcaption></figure>
+        <figure><img src="/eaves/img/plan.jpg" alt="The Plan tab with the year dial of seasons and the tasks left before spring" width="540" height="1174" loading="lazy"><figcaption>The year dial<span>A plan for every season</span></figcaption></figure>
+        <figure><img src="/eaves/img/history.jpg" alt="The History tab showing money spent on the house this year by month, with a timeline of completed jobs" width="540" height="1174" loading="lazy"><figcaption>History<span>See what your house costs</span></figcaption></figure>
+        <figure><img src="/eaves/img/widgets.jpg" alt="Home Screen widgets showing the next task and a list of overdue and upcoming tasks" width="540" height="1174" loading="lazy"><figcaption>Widgets<span>Check things off from the Home Screen</span></figcaption></figure>
       </div>
     </section>
 
