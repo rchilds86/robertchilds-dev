@@ -17,45 +17,120 @@
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .hero { background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; width: 760px; height: 760px; right: -220px; top: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,90,54,.30), rgba(255,45,138,.12) 55%, transparent); pointer-events: none; }
-  .hero .wrap { position: relative; display: grid; gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 104px; }
-  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.15fr .85fr; } }
-  .hero .eyebrow { color: var(--on-ink-muted); }
-  .hero h1 { font: 600 clamp(2.7rem, 6.4vw, 4.6rem)/1.02 var(--serif); letter-spacing: -.03em; margin: 0 0 22px; }
-  .hero p.sub { color: var(--on-ink-muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 32px; }
+  [hidden] { display: none !important; }
+
+  /* Semantic tokens for this page, on top of site.css */
+  :root {
+    --live-bg: #e3f5e9;   --live-fg: #0f5a2c;
+    --review-bg: #fff1d6; --review-fg: #7a4b00;
+    --soon-bg: #e8eefc;   --soon-fg: #1d3f8f;
+    --dev-bg: #ececf0;    --dev-fg: #424245;
+    --chip-bg: var(--card);
+    --chip-on-bg: var(--text);
+    --chip-on-fg: var(--paper);
+    --frame: #1d1d1f;
+    --feature-bg: #12351f;
+    --feature-fg: #f3f7f4;
+    --feature-muted: #b9d2c2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --live-bg: #143723;   --live-fg: #9be6b6;
+      --review-bg: #3a2a08; --review-fg: #ffd685;
+      --soon-bg: #19274b;   --soon-fg: #b3c8ff;
+      --dev-bg: #2a2a30;    --dev-fg: #d0d0d6;
+      --frame: #000;
+      --feature-bg: #0f2a19;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :root { --line: rgba(20,20,24,.35); --line-strong: rgba(20,20,24,.6); --muted: #3f3d3a; }
+    .status { border: 1px solid currentColor; }
+  }
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    :root { --line: rgba(255,255,255,.35); --line-strong: rgba(255,255,255,.6); --muted: #d6d4cf; }
+  }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; } }
+  @media (max-width: 600px) { .hero { padding: 56px 0 48px; } }
+  .hero h1 { font: 700 clamp(2.5rem, 6vw, 4.2rem)/1.03 var(--sans); letter-spacing: -.035em; margin: 0 0 20px; }
+  .hero p.sub { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 30px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 380px; justify-self: center; width: 100%; }
-  .shelf a { display: block; width: calc((100% - 44px) / 3); transition: transform .2s; }
-  .shelf a:hover { transform: translateY(-4px) rotate(-2deg); }
-  .shelf .app-icon { width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
-  .shelf .tag { width: 100%; text-align: center; color: var(--on-ink-muted); font-size: .85rem; margin: 6px 0 0; }
-  @media (max-width: 899px) { .shelf { max-width: 300px; } }
+  .btn-line { border: 1px solid var(--line-strong); color: var(--text); }
+  .btn-line:hover { background: var(--card); }
 
-  .apps-row { list-style: none; margin: 40px 0 36px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 480px) { .apps-row a { padding: 16px; } .apps-row .badge { font-size: .64rem; letter-spacing: .05em; padding: 5px 8px; } }
-  @media (min-width: 760px) { .apps-row { grid-template-columns: repeat(3, 1fr); } }
-  .apps-row a { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color .15s, transform .15s; }
-  .apps-row a:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-  .apps-row .app-icon { width: 64px; height: 64px; }
-  .apps-row h3 { font: 600 1.05rem/1.25 var(--sans); margin: 4px 0 0; }
-  .apps-row p { color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 0; flex: 1; }
+  .feature { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 28px; border-radius: 28px; background: var(--feature-bg); color: var(--feature-fg); text-decoration: none; transition: transform .15s; }
+  .feature:hover { transform: translateY(-2px); }
+  .feature .kicker { font: 600 .74rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--feature-muted); margin: 0 0 14px; }
+  .feature .app-icon { width: 64px; height: 64px; margin-bottom: 14px; }
+  .feature h2 { font: 700 1.6rem/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 8px; }
+  .feature p { color: var(--feature-muted); margin: 0 0 16px; font-size: .98rem; }
+  .feature .go { font-weight: 600; font-size: .95rem; }
+  .feature .phone { height: 260px; }
+  @media (max-width: 480px) { .feature { grid-template-columns: 1fr; } .feature .phone { display: none; } }
 
+  .phone { aspect-ratio: 540 / 1173; height: 100%; border-radius: 18px; border: 4px solid var(--frame); overflow: hidden; background: var(--frame); box-shadow: 0 10px 28px rgba(0,0,0,.22); flex: none; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Catalog */
+  .catalog { padding: 24px 0 96px; }
+  .catalog-head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+  .catalog-head h2 { margin: 0; }
+  .count { color: var(--muted); margin: 0; font-size: .95rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .filters button { font: 500 .92rem/1 var(--sans); color: var(--text); background: var(--chip-bg); border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .filters button:hover { border-color: var(--text); }
+  .filters button[aria-pressed="true"] { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
+  .filters .n { font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .card .media { height: 200px; display: flex; gap: 12px; align-items: flex-end; justify-content: center; padding: 22px 22px 0; background: color-mix(in srgb, var(--app) 18%, var(--card)); }
+  .card .media .phone { height: 100%; border-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .card .media.icon-only { align-items: center; padding: 22px; }
+  .card .media.icon-only .app-icon { width: 108px; height: 108px; }
+  .card .body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; flex: 1; }
+  .card .id { display: flex; gap: 14px; align-items: center; }
+  .card .id .app-icon { width: 52px; height: 52px; flex: none; }
+  .card h3 { font: 600 1.08rem/1.25 var(--sans); margin: 0; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  .card h3 a:focus-visible { outline: none; }
+  .card h3 a:focus-visible::after { outline: 3px solid var(--orange); outline-offset: -3px; }
+  .card .meta { color: var(--muted); font-size: .85rem; margin: 2px 0 0; }
+  .card p.desc { color: var(--muted); font-size: .95rem; line-height: 1.5; margin: 0; flex: 1; }
+  .status { align-self: flex-start; font: 600 .78rem/1 var(--sans); padding: 7px 11px; border-radius: 999px; }
+  .status.live { background: var(--live-bg); color: var(--live-fg); }
+  .status.review { background: var(--review-bg); color: var(--review-fg); }
+  .status.soon { background: var(--soon-bg); color: var(--soon-fg); }
+  .status.dev { background: var(--dev-bg); color: var(--dev-fg); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 0; padding: 0; list-style: none; font-size: .9rem; position: relative; z-index: 1; }
+  .links a { font-weight: 600; text-decoration: none; display: inline-block; padding: 6px 0; }
+  .links a:hover { text-decoration: underline; }
+  .empty { color: var(--muted); }
+
+  /* How I build */
   .values { border-top: 1px solid var(--line); }
-  .values ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 20px; }
+  .values ul { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 20px; }
   @media (min-width: 800px) { .values ul { grid-template-columns: repeat(3, 1fr); } }
   .values li { padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
-  .values .n { font: 600 2rem/1 var(--serif); margin-bottom: 14px; }
   .values h3 { font: 600 1.1rem/1.3 var(--sans); margin: 0 0 6px; }
   .values p { color: var(--muted); margin: 0; font-size: .97rem; }
 
+  /* About */
   .about { border-top: 1px solid var(--line); }
-  .about .grid { display: grid; gap: 40px; margin-top: 8px; }
-  @media (min-width: 800px) { .about .grid { grid-template-columns: 1.2fr .8fr; } }
+  .about .cols { display: grid; gap: 40px; margin-top: 8px; }
+  @media (min-width: 800px) { .about .cols { grid-template-columns: 1.2fr .8fr; } }
   .about .text p { color: var(--muted); font-size: 1.05rem; margin: 0 0 16px; max-width: 58ch; }
   .about h3 { font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 6px 0 16px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .pills li { font-size: .88rem; padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+
+  .section-title.sans { font-family: var(--sans); font-weight: 700; letter-spacing: -.025em; }
 </style>
 </head>
 <body>
@@ -65,7 +140,8 @@
     <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -73,61 +149,186 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
         <p class="eyebrow">iOS developer &middot; Durham, NC</p>
-        <h1>I build the apps<br>I <span class="grad-text">wish existed.</span></h1>
-        <p class="sub">Small, focused iPhone apps that respect your privacy, skip the subscriptions where they can, and do one thing really well.</p>
+        <h1 id="hero-title">My take on the apps<br>I use every day.</h1>
+        <p class="sub">Private by default, free to try, and paid once where I can manage it. Four are on the App Store now and six more are on the way.</p>
         <div class="cta">
-          <a class="btn btn-light" href="/apps/">See the apps <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline" href="#about">About me</a>
+          <a class="btn btn-dark" href="#apps">Browse all 10 apps <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-line" href="#about">About me</a>
         </div>
       </div>
-      <div class="shelf">
-        <a href="/apps/#duo-dash"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="Duo Dash" width="112" height="112"></a>
-        <a href="/apps/#hushhead"><img class="app-icon" src="/apps/icons/hushhead.png" alt="HushHead" width="112" height="112"></a>
-        <a href="/apps/#ponderdeck"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="PonderDeck" width="112" height="112"></a>
-        <a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="Coach Duo" width="112" height="112"></a>
-        <a href="/apps/#eaves"><img class="app-icon" src="/apps/icons/eaves.png" alt="Eaves: Home Upkeep" width="112" height="112"></a>
-        <a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="Larder: Pantry &amp; Recipes" width="112" height="112"></a>
-        <a href="/apps/#folio"><img class="app-icon" src="/apps/icons/folio.png" alt="FOLIO: Tactile Mystery Almanac" width="112" height="112"></a>
-        <a href="/apps/#pip"><img class="app-icon" src="/apps/icons/pip.png" alt="Pip &amp; Multiplier" width="112" height="112"></a>
-        <a href="/apps/#afterswing"><img class="app-icon" src="/apps/icons/afterswing.png" alt="Afterswing: Swing Replay Cam" width="112" height="112"></a>
-        <a href="/apps/#kinhold"><img class="app-icon" src="/apps/icons/kinhold.png" alt="Kinhold: Estate Organizer" width="112" height="112"></a>
-      </div>
+      <a class="feature" href="/pip/">
+        <div>
+          <p class="kicker">New on the App Store</p>
+          <img class="app-icon" src="/apps/icons/pip.png" alt="" width="64" height="64">
+          <h2>Pip &amp; Multiplier</h2>
+          <p>A dice roguelike in 3 to 5 minute runs, with a new Daily Seed every day.</p>
+          <span class="go">Learn more <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="phone"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier screenshot: the dice table mid-run" width="540" height="1173"></div>
+      </a>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="apps-title">
+  <section class="catalog" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
-      <p class="eyebrow">iOS Apps</p>
-      <h2 class="section-title" id="apps-title">Out now, and on the way</h2>
-      <p class="section-lede">Each app gets its own care, its own look, and a clear privacy policy before it ships.</p>
-      <ul class="apps-row">
-        <li><a href="/apps/#duo-dash" style="--app:#c0392b"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="64" height="64"><h3>Duo Dash</h3><p>Head-to-head minigames for two players on one phone.</p><span><span class="badge">On the App Store</span></span></a></li>
-        <li><a href="/apps/#hushhead" style="--app:#b9783a"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="64" height="64"><h3>HushHead</h3><p>A private migraine diary that stays on your iPhone.</p><span><span class="badge">On the App Store</span></span></a></li>
-        <li><a href="/apps/#ponderdeck" style="--app:#f2643c"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="64" height="64"><h3>PonderDeck</h3><p>Conversation cards for couples, friends, and family.</p><span><span class="badge">On the App Store</span></span></a></li>
-        <li><a href="/apps/#coach-duo" style="--app:#2e9a5e"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="64" height="64"><h3>Coach Duo</h3><p>Game-day lineups and fair playing time for youth soccer.</p><span><span class="badge">In Development</span></span></a></li>
-        <li><a href="/apps/#eaves" style="--app:#c08a2e"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="64" height="64"><h3>Eaves</h3><p>A private home maintenance planner for iPhone, iPad, and Mac.</p><span><span class="badge">Coming January 2027</span></span></a></li>
-        <li><a href="/apps/#larder" style="--app:#f39c12"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="64" height="64"><h3>Larder</h3><p>Know what's in your pantry and what to cook with it.</p><span><span class="badge">In Apple Review</span></span></a></li>
-        <li><a href="/apps/#folio" style="--app:#d13b2b"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="64" height="64"><h3>FOLIO</h3><p>A new mystery case file to crack every morning.</p><span><span class="badge">In Apple Review</span></span></a></li>
-        <li><a href="/apps/#pip" style="--app:#2fbf71"><img class="app-icon" src="/apps/icons/pip.png" alt="" width="64" height="64"><h3>Pip &amp; Multiplier</h3><p>A dice roguelike with a new Daily Seed every day.</p><span><span class="badge">On the App Store</span></span></a></li>
-        <li><a href="/apps/#afterswing" style="--app:#1f9c66"><img class="app-icon" src="/apps/icons/afterswing.png" alt="" width="64" height="64"><h3>Afterswing</h3><p>A delayed replay camera to see your swing seconds later.</p><span><span class="badge">In Apple Review</span></span></a></li>
-        <li><a href="/apps/#kinhold" style="--app:#6fa0a7"><img class="app-icon" src="/apps/icons/kinhold.png" alt="" width="64" height="64"><h3>Kinhold</h3><p>A shared plan and records for a family after a loss.</p><span><span class="badge">In Apple Review</span></span></a></li>
+      <div class="catalog-head">
+        <div>
+          <p class="eyebrow">iOS Apps</p>
+          <h2 class="section-title sans" id="apps-title">All apps</h2>
+        </div>
+        <p class="count" id="count" aria-live="polite">Showing 10 of 10</p>
+      </div>
+
+      <ul class="filters" id="filters" aria-label="Filter apps" hidden>
+        <li><button type="button" data-filter="all" aria-pressed="true">All <span class="n"></span></button></li>
+        <li><button type="button" data-filter="live" aria-pressed="false">On the App Store <span class="n"></span></button></li>
+        <li><button type="button" data-filter="soon" aria-pressed="false">Coming soon <span class="n"></span></button></li>
+        <li><button type="button" data-filter="games" aria-pressed="false">Games &amp; play <span class="n"></span></button></li>
+        <li><button type="button" data-filter="home" aria-pressed="false">Home &amp; life <span class="n"></span></button></li>
+        <li><button type="button" data-filter="sports" aria-pressed="false">Sports <span class="n"></span></button></li>
+        <li><button type="button" data-filter="duo" aria-pressed="false">Made for iPhone Duo <span class="n"></span></button></li>
       </ul>
-      <a class="btn btn-dark" href="/apps/">All apps, privacy &amp; support <span aria-hidden="true">&rarr;</span></a>
+
+      <ul class="grid" id="grid">
+        <li data-tags="live games duo">
+          <article class="card" style="--app:#2fbf71">
+            <div class="media">
+              <div class="phone"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier: the dice table" width="540" height="1173" loading="lazy"></div>
+              <div class="phone"><img src="/pip/img/score.jpg" alt="Pip &amp; Multiplier: a scoring moment" width="540" height="1173" loading="lazy"></div>
+            </div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/pip.png" alt="" width="52" height="52"><div><h3><a href="/pip/">Pip &amp; Multiplier</a></h3><p class="meta">Games &middot; iPhone, iPhone Duo</p></div></div>
+              <p class="desc">A dice roguelike with a new Daily Seed every day.</p>
+              <span class="status live">On the App Store</span>
+              <ul class="links"><li><a href="https://apps.apple.com/us/app/pip-multiplier/id6844045759" target="_blank" rel="noopener">App Store</a></li><li><a href="/pip/">Learn more</a></li><li><a href="/pip/privacy/">Privacy</a></li><li><a href="/pip/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="live games duo">
+          <article class="card" style="--app:#c0392b">
+            <div class="media">
+              <div class="phone"><img src="/duo-dash/img/home.jpg" alt="Duo Dash: the game picker" width="540" height="1173" loading="lazy"></div>
+              <div class="phone"><img src="/duo-dash/img/party.jpg" alt="Duo Dash: Party mode" width="540" height="1173" loading="lazy"></div>
+            </div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="52" height="52"><div><h3><a href="/duo-dash/">Duo Dash</a></h3><p class="meta">Games &middot; iPhone, iPad, iPhone Duo</p></div></div>
+              <p class="desc">Head-to-head minigames for two players on one phone.</p>
+              <span class="status live">On the App Store</span>
+              <ul class="links"><li><a href="https://apps.apple.com/us/app/duo-dash-party-games/id6831210976" target="_blank" rel="noopener">App Store</a></li><li><a href="/duo-dash/">Learn more</a></li><li><a href="/duo-dash/privacy/">Privacy</a></li><li><a href="/duo-dash/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="live home">
+          <article class="card" style="--app:#b9783a">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="52" height="52"><div><h3><a href="/hushhead/">HushHead: Migraine Log</a></h3><p class="meta">Health &amp; Fitness &middot; iPhone, iPad</p></div></div>
+              <p class="desc">A private migraine diary that stays on your iPhone.</p>
+              <span class="status live">On the App Store</span>
+              <ul class="links"><li><a href="https://apps.apple.com/us/app/hushhead/id6836847184" target="_blank" rel="noopener">App Store</a></li><li><a href="/hushhead/">Learn more</a></li><li><a href="/hushhead/privacy/">Privacy</a></li><li><a href="/hushhead/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="live games">
+          <article class="card" style="--app:#f2643c">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="52" height="52"><div><h3><a href="/ponderdeck/">PonderDeck</a></h3><p class="meta">Entertainment &middot; iPhone</p></div></div>
+              <p class="desc">Conversation cards for couples, friends, and family.</p>
+              <span class="status live">On the App Store</span>
+              <ul class="links"><li><a href="https://apps.apple.com/us/app/ponderdeck/id6838104628" target="_blank" rel="noopener">App Store</a></li><li><a href="/ponderdeck/">Learn more</a></li><li><a href="/ponderdeck/privacy/">Privacy</a></li><li><a href="/ponderdeck/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon home">
+          <article class="card" style="--app:#f39c12">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="52" height="52"><div><h3><a href="/larder/">Larder: Pantry &amp; Recipes</a></h3><p class="meta">Food &amp; Drink &middot; iPhone, iPad</p></div></div>
+              <p class="desc">Know what's in your pantry and what to cook with it.</p>
+              <span class="status review">In Apple Review</span>
+              <ul class="links"><li><a href="/larder/">Learn more</a></li><li><a href="/larder/privacy/">Privacy</a></li><li><a href="/larder/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon games duo">
+          <article class="card" style="--app:#d13b2b">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="52" height="52"><div><h3><a href="/folio/">FOLIO: Tactile Mystery Almanac</a></h3><p class="meta">Games &middot; iPhone, iPad, iPhone Duo</p></div></div>
+              <p class="desc">A new mystery case file to crack every morning.</p>
+              <span class="status review">In Apple Review</span>
+              <ul class="links"><li><a href="/folio/">Learn more</a></li><li><a href="/folio/privacy/">Privacy</a></li><li><a href="/folio/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon sports duo">
+          <article class="card" style="--app:#1f9c66">
+            <div class="media">
+              <div class="phone"><img src="/afterswing/img/shot1.jpg" alt="Afterswing: a delayed replay of a swing" width="552" height="1200" loading="lazy"></div>
+              <div class="phone"><img src="/afterswing/img/shot2.jpg" alt="Afterswing: a second replay screen" width="552" height="1200" loading="lazy"></div>
+            </div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/afterswing.png" alt="" width="52" height="52"><div><h3><a href="/afterswing/">Afterswing: Swing Replay Cam</a></h3><p class="meta">Sports &middot; iPhone, iPhone Duo</p></div></div>
+              <p class="desc">A delayed replay camera to see your swing seconds later.</p>
+              <span class="status review">In Apple Review</span>
+              <ul class="links"><li><a href="/afterswing/">Learn more</a></li><li><a href="/afterswing/privacy/">Privacy</a></li><li><a href="/afterswing/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon home duo">
+          <article class="card" style="--app:#6fa0a7">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/kinhold.png" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/kinhold.png" alt="" width="52" height="52"><div><h3><a href="/kinhold/">Kinhold: Estate Organizer</a></h3><p class="meta">iPhone, iPhone Duo</p></div></div>
+              <p class="desc">A shared plan and records for a family after a loss.</p>
+              <span class="status review">In Apple Review</span>
+              <ul class="links"><li><a href="/kinhold/">Learn more</a></li><li><a href="/kinhold/privacy/">Privacy</a></li><li><a href="/kinhold/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon home">
+          <article class="card" style="--app:#c08a2e">
+            <div class="media">
+              <div class="phone"><img src="/eaves/img/today.jpg" alt="Eaves: the Today screen" width="540" height="1174" loading="lazy"></div>
+              <div class="phone"><img src="/eaves/img/plan.jpg" alt="Eaves: the home upkeep plan" width="540" height="1174" loading="lazy"></div>
+            </div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="52" height="52"><div><h3><a href="/eaves/">Eaves: Home Upkeep</a></h3><p class="meta">Lifestyle &middot; iPhone, iPad, Mac</p></div></div>
+              <p class="desc">A private home maintenance planner for iPhone, iPad, and Mac.</p>
+              <span class="status soon">Coming January 2027</span>
+              <ul class="links"><li><a href="/eaves/">Learn more</a></li><li><a href="/eaves/privacy/">Privacy</a></li><li><a href="/eaves/support/">Support</a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li data-tags="soon sports">
+          <article class="card" style="--app:#2e9a5e">
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="108" height="108" loading="lazy"></div>
+            <div class="body">
+              <div class="id"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="52" height="52"><div><h3><a href="/apps/#coach-duo">Coach Duo</a></h3><p class="meta">Sports &middot; iPhone</p></div></div>
+              <p class="desc">Game-day lineups and fair playing time for youth soccer.</p>
+              <span class="status dev">In Development</span>
+              <ul class="links"><li><a href="/apps/#coach-duo">Learn more</a></li></ul>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="empty" id="empty" hidden>No apps match that filter yet.</p>
     </div>
   </section>
 
-  <section class="section values" aria-labelledby="values-title">
+  <section class="section values" id="how" aria-labelledby="values-title">
     <div class="wrap">
       <p class="eyebrow">How I build</p>
-      <h2 class="section-title" id="values-title">Apps I'd want on my own phone</h2>
+      <h2 class="section-title sans" id="values-title">Apps I'd want on my own phone</h2>
       <ul>
-        <li><div class="n grad-text">01</div><h3>Private by default</h3><p>No ads and no tracking. Your data lives on your own devices and in your own iCloud, and every app has a plain-English privacy policy.</p></li>
-        <li><div class="n grad-text">02</div><h3>Pay once when possible</h3><p>Free to try, with a one-time unlock instead of another monthly subscription.</p></li>
-        <li><div class="n grad-text">03</div><h3>Made for every iPhone</h3><p>Built for the whole lineup, with extra touches when a device can do more, like the iPhone Duo.</p></li>
+        <li><h3>Private by default</h3><p>No ads and no tracking. Your data lives on your own devices and in your own iCloud, and every app has a plain-English privacy policy.</p></li>
+        <li><h3>Pay once when possible</h3><p>Free to try, with a one-time unlock instead of another monthly subscription.</p></li>
+        <li><h3>Made for every iPhone</h3><p>Built for the whole lineup, with extra touches when a device can do more, like the iPhone Duo.</p></li>
       </ul>
     </div>
   </section>
@@ -135,8 +336,8 @@
   <section class="section about" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <p class="eyebrow">About</p>
-      <h2 class="section-title" id="about-title">Hi, I'm Robert.</h2>
-      <div class="grid">
+      <h2 class="section-title sans" id="about-title">Hi, I'm Robert.</h2>
+      <div class="cols">
         <div class="text">
           <p>I grew up in South Florida and landed in Durham, NC in 2014. I've been writing code in some form since before I had a degree for it, which I eventually got in Software Design from Durham Tech.</p>
           <p>These days I build iOS apps in my spare time, mostly to solve problems my own family runs into. Outside of coding I'm into hockey, bourbon, and cooking.</p>
@@ -162,5 +363,37 @@
     <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var filters = document.getElementById('filters');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#grid > li'));
+  var buttons = Array.prototype.slice.call(filters.querySelectorAll('button'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var total = items.length;
+
+  function matches(li, f) { return f === 'all' || li.dataset.tags.split(' ').indexOf(f) !== -1; }
+
+  buttons.forEach(function (b) {
+    var f = b.dataset.filter;
+    b.querySelector('.n').textContent = items.filter(function (li) { return matches(li, f); }).length;
+    b.addEventListener('click', function () { apply(f); });
+  });
+
+  function apply(f) {
+    var shown = 0;
+    items.forEach(function (li) { var on = matches(li, f); li.hidden = !on; if (on) shown++; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+    count.textContent = 'Showing ' + shown + ' of ' + total;
+    empty.hidden = shown !== 0;
+    if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#apps-' + f);
+  }
+
+  filters.hidden = false;
+  var m = location.hash.match(/^#apps-(\w+)$/);
+  if (m && buttons.some(function (b) { return b.dataset.filter === m[1]; })) apply(m[1]);
+})();
+</script>
 </body>
 </html>
