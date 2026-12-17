@@ -16,10 +16,6 @@
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
-<style>
-  .icon-stage { display: grid; place-items: center; }
-  .icon-stage img { width: min(70%, 240px); height: auto; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-</style>
 </head>
 <body style="--app:#f39c12">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +52,10 @@
           </div>
           <p class="fine">Coming soon to the App Store. Free for up to 10 recipes, with Larder Unlock as a one-time $4.99 purchase.</p>
         </div>
-        <div class="icon-stage" aria-hidden="true"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="240" height="240"></div>
+        <div class="phones" aria-hidden="true">
+          <img src="/larder/img/recipes.jpg" alt="" width="552" height="1200">
+          <img src="/larder/img/recipe.jpg" alt="" width="552" height="1200">
+        </div>
       </div>
     </div>
   </section>
@@ -75,6 +74,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
@@ -106,6 +106,18 @@
         <div class="card" style="--dot:#2F7BFF"><h3>Receipt scanning</h3><p>Pick a photo of your receipt and Larder reads it on your device, then lets you choose which items to put away.</p></div>
         <div class="card" style="--dot:#7b5cf0"><h3>Cook Mode</h3><p>One step at a time in big type, with the screen kept awake. Start a timer from any step and you'll hear it even with your phone locked.</p></div>
         <div class="card" style="--dot:var(--text)"><h3>Siri, Shortcuts &amp; iCloud</h3><p>Ask Siri to add an item or tell you what you can make. Your recipes, pantry and list sync across your iPhone and iPad through your own iCloud.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <p class="eyebrow">Screenshots</p>
+      <h2 class="section-title">Take a look</h2>
+      <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+        <figure><img src="/larder/img/recipes.jpg" alt="The Recipes tab with tonight's pick, a use soon alert for bananas, and recipes marked ready to cook" width="552" height="1200" loading="lazy"><figcaption>Recipes<span>Tonight's pick and what you can cook now</span></figcaption></figure>
+        <figure><img src="/larder/img/recipe.jpg" alt="A recipe with its time, servings and an ingredient list showing what you have and what you need" width="552" height="1200" loading="lazy"><figcaption>A recipe<span>See what's on hand before you start</span></figcaption></figure>
+        <figure><img src="/larder/img/cook-mode.jpg" alt="Cook mode showing one large step at a time with a built-in timer" width="552" height="1200" loading="lazy"><figcaption>Cook mode<span>One big step at a time, with timers</span></figcaption></figure>
+        <figure><img src="/larder/img/the-list.jpg" alt="The List, a shopping list grouped by aisle with the recipe each item is for" width="552" height="1200" loading="lazy"><figcaption>The List<span>Shop by aisle, then put it all away</span></figcaption></figure>
+        <figure><img src="/larder/img/pantry.jpg" alt="The Pantry tab listing fridge items with freshness and use-by dates, the soonest highlighted" width="552" height="1200" loading="lazy"><figcaption>Pantry<span>Use-by dates you can see at a glance</span></figcaption></figure>
       </div>
     </section>
 
