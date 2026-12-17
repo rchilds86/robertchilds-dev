@@ -28,7 +28,6 @@
     --chip-bg: var(--card);
     --chip-on-bg: var(--text);
     --chip-on-fg: var(--paper);
-    --frame: #1d1d1f;
     --feature-bg: #12351f;
     --feature-fg: #f3f7f4;
     --feature-muted: #b9d2c2;
@@ -39,7 +38,6 @@
       --review-bg: #3a2a08; --review-fg: #ffd685;
       --soon-bg: #19274b;   --soon-fg: #b3c8ff;
       --dev-bg: #2a2a30;    --dev-fg: #d0d0d6;
-      --frame: #000;
       --feature-bg: #0f2a19;
     }
   }
@@ -69,11 +67,11 @@
   .feature h2 { font: 700 1.6rem/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 8px; }
   .feature p { color: var(--feature-muted); margin: 0 0 16px; font-size: .98rem; }
   .feature .go { font-weight: 600; font-size: .95rem; }
-  .feature .phone { height: 260px; }
-  @media (max-width: 480px) { .feature { grid-template-columns: 1fr; } .feature .phone { display: none; } }
+  .feature .shot { width: 168px; height: 240px; border-radius: 16px; }
+  @media (max-width: 480px) { .feature { grid-template-columns: 1fr; } .feature .shot { display: none; } }
 
-  .phone { aspect-ratio: 540 / 1173; height: 100%; border-radius: 18px; border: 4px solid var(--frame); overflow: hidden; background: var(--frame); box-shadow: 0 10px 28px rgba(0,0,0,.22); flex: none; }
-  .phone img { width: 100%; height: 100%; object-fit: cover; }
+  .shot { flex: none; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 6px 20px rgba(0,0,0,.14); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
   /* Catalog */
   .catalog { padding: 24px 0 96px; }
@@ -90,7 +88,7 @@
   .card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s, transform .15s; }
   .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
   .card .media { height: 200px; display: flex; gap: 12px; align-items: flex-end; justify-content: center; padding: 22px 22px 0; background: color-mix(in srgb, var(--app) 18%, var(--card)); }
-  .card .media .phone { height: 100%; border-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .card .media .shot { width: 124px; height: 100%; border-bottom: 0; border-radius: 14px 14px 0 0; }
   .card .media.icon-only { align-items: center; padding: 22px; }
   .card .media.icon-only .app-icon { width: 108px; height: 108px; }
   .card .body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; flex: 1; }
@@ -168,7 +166,7 @@
           <p>A dice roguelike in 3 to 5 minute runs, with a new Daily Seed every day.</p>
           <span class="go">Learn more <span aria-hidden="true">&rarr;</span></span>
         </div>
-        <div class="phone"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier screenshot: the dice table mid-run" width="540" height="1173"></div>
+        <div class="shot"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier screenshot: the dice table mid-run" width="540" height="1173"></div>
       </a>
     </div>
   </section>
@@ -197,8 +195,8 @@
         <li data-tags="live games duo">
           <article class="card" style="--app:#2fbf71">
             <div class="media">
-              <div class="phone"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier: the dice table" width="540" height="1173" loading="lazy"></div>
-              <div class="phone"><img src="/pip/img/score.jpg" alt="Pip &amp; Multiplier: a scoring moment" width="540" height="1173" loading="lazy"></div>
+              <div class="shot"><img src="/pip/img/table.jpg" alt="Pip &amp; Multiplier: the dice table" width="540" height="1173" loading="lazy"></div>
+              <div class="shot"><img src="/pip/img/score.jpg" alt="Pip &amp; Multiplier: a scoring moment" width="540" height="1173" loading="lazy"></div>
             </div>
             <div class="body">
               <div class="id"><img class="app-icon" src="/apps/icons/pip.png" alt="" width="52" height="52"><div><h3><a href="/pip/">Pip &amp; Multiplier</a></h3><p class="meta">Games &middot; iPhone, iPhone Duo</p></div></div>
@@ -211,8 +209,8 @@
         <li data-tags="live games duo">
           <article class="card" style="--app:#c0392b">
             <div class="media">
-              <div class="phone"><img src="/duo-dash/img/home.jpg" alt="Duo Dash: the game picker" width="540" height="1173" loading="lazy"></div>
-              <div class="phone"><img src="/duo-dash/img/party.jpg" alt="Duo Dash: Party mode" width="540" height="1173" loading="lazy"></div>
+              <div class="shot"><img src="/duo-dash/img/home.jpg" alt="Duo Dash: the game picker" width="540" height="1173" loading="lazy"></div>
+              <div class="shot"><img src="/duo-dash/img/party.jpg" alt="Duo Dash: Party mode" width="540" height="1173" loading="lazy"></div>
             </div>
             <div class="body">
               <div class="id"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="52" height="52"><div><h3><a href="/duo-dash/">Duo Dash</a></h3><p class="meta">Games &middot; iPhone, iPad, iPhone Duo</p></div></div>
@@ -269,8 +267,8 @@
         <li data-tags="soon sports duo">
           <article class="card" style="--app:#1f9c66">
             <div class="media">
-              <div class="phone"><img src="/afterswing/img/shot1.jpg" alt="Afterswing: a delayed replay of a swing" width="552" height="1200" loading="lazy"></div>
-              <div class="phone"><img src="/afterswing/img/shot2.jpg" alt="Afterswing: a second replay screen" width="552" height="1200" loading="lazy"></div>
+              <div class="shot"><img src="/afterswing/img/shot1.jpg" alt="Afterswing: a delayed replay of a swing" width="552" height="1200" loading="lazy"></div>
+              <div class="shot"><img src="/afterswing/img/shot2.jpg" alt="Afterswing: a second replay screen" width="552" height="1200" loading="lazy"></div>
             </div>
             <div class="body">
               <div class="id"><img class="app-icon" src="/apps/icons/afterswing.png" alt="" width="52" height="52"><div><h3><a href="/afterswing/">Afterswing: Swing Replay Cam</a></h3><p class="meta">Sports &middot; iPhone, iPhone Duo</p></div></div>
@@ -293,10 +291,7 @@
         </li>
         <li data-tags="soon home">
           <article class="card" style="--app:#c08a2e">
-            <div class="media">
-              <div class="phone"><img src="/eaves/img/today.jpg" alt="Eaves: the Today screen" width="540" height="1174" loading="lazy"></div>
-              <div class="phone"><img src="/eaves/img/plan.jpg" alt="Eaves: the home upkeep plan" width="540" height="1174" loading="lazy"></div>
-            </div>
+            <div class="media icon-only"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="108" height="108" loading="lazy"></div>
             <div class="body">
               <div class="id"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="52" height="52"><div><h3><a href="/eaves/">Eaves: Home Upkeep</a></h3><p class="meta">Lifestyle &middot; iPhone, iPad, Mac</p></div></div>
               <p class="desc">A private home maintenance planner for iPhone, iPad, and Mac.</p>
