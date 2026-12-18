@@ -11,25 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/eaves/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/eaves.png">
-<meta name="theme-color" content="#0f2a22">
+<meta name="theme-color" content="#1e5a3b">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
-<style>
-  /* The Eaves screenshots already carry their own phone frame, so drop the extra bezel */
-  .phones img { border: 0; border-radius: 26px; }
-  .gallery img { border-radius: 18px; }
-</style>
 </head>
-<body style="--app:#c08a2e">
+<body style="--app:#c08a2e;--bg:#1e5a3b;--fg:#ffffff;--pop:#ffb43a;--popfg:#16130f;--accent:#1e5a3b">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -39,7 +38,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / Eaves</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / Eaves</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -57,9 +56,10 @@
           </div>
           <p class="fine">Coming to the App Store in January 2027. Free to start, with Eaves Pro as a one-time purchase. Requires iOS 26, iPadOS 26 or macOS 26 or later.</p>
         </div>
-        <div class="phones" aria-hidden="true">
-          <img src="/eaves/img/today.jpg" alt="" width="540" height="1174">
-          <img src="/eaves/img/scanner.jpg" alt="" width="540" height="1174">
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/eaves/img/today.jpg" alt="Eaves Today screen with what needs attention" width="552" height="1200">
+          <img src="/eaves/img/plan.jpg" alt="Eaves Plan tab with the year dial" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -120,12 +120,12 @@
       <p class="eyebrow">Screenshots</p>
       <h2 class="section-title">Take a look</h2>
       <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
-        <figure><img src="/eaves/img/today.jpg" alt="The Today screen: a drawing of the house with numbered pins on what needs attention, above the Up next list" width="540" height="1174" loading="lazy"><figcaption>Today<span>Your house at a glance</span></figcaption></figure>
-        <figure><img src="/eaves/img/scanner.jpg" alt="The label scanner reading a washer rating plate and finding the brand, model, serial number and date" width="540" height="1174" loading="lazy"><figcaption>Label scanner<span>Scan the label, skip the typing</span></figcaption></figure>
-        <figure><img src="/eaves/img/appliance.jpg" alt="A water heater page showing its age against the typical replacement window, its warranty and its maintenance tasks" width="540" height="1174" loading="lazy"><figcaption>Every appliance<span>Know how old everything is</span></figcaption></figure>
-        <figure><img src="/eaves/img/plan.jpg" alt="The Plan tab with the year dial of seasons and the tasks left before spring" width="540" height="1174" loading="lazy"><figcaption>The year dial<span>A plan for every season</span></figcaption></figure>
-        <figure><img src="/eaves/img/history.jpg" alt="The History tab showing money spent on the house this year by month, with a timeline of completed jobs" width="540" height="1174" loading="lazy"><figcaption>History<span>See what your house costs</span></figcaption></figure>
-        <figure><img src="/eaves/img/widgets.jpg" alt="Home Screen widgets showing the next task and a list of overdue and upcoming tasks" width="540" height="1174" loading="lazy"><figcaption>Widgets<span>Check things off from the Home Screen</span></figcaption></figure>
+        <figure><img src="/eaves/img/today.jpg" alt="The Today screen: a drawing of the house with numbered pins on what needs attention, above the Up next list" width="552" height="1200" loading="lazy"><figcaption>Today<span>Your house at a glance</span></figcaption></figure>
+        <figure><img src="/eaves/img/scanner.jpg" alt="The label scanner reading a washer rating plate and finding the brand, model, serial number and date" width="552" height="1200" loading="lazy"><figcaption>Label scanner<span>Scan the label, skip the typing</span></figcaption></figure>
+        <figure><img src="/eaves/img/appliance.jpg" alt="A water heater page showing its age against the typical replacement window, its warranty and its maintenance tasks" width="552" height="1200" loading="lazy"><figcaption>Every appliance<span>Know how old everything is</span></figcaption></figure>
+        <figure><img src="/eaves/img/plan.jpg" alt="The Plan tab with the year dial of seasons and the tasks left before spring" width="552" height="1200" loading="lazy"><figcaption>The year dial<span>A plan for every season</span></figcaption></figure>
+        <figure><img src="/eaves/img/history.jpg" alt="The History tab showing money spent on the house this year by month, with a timeline of completed jobs" width="552" height="1200" loading="lazy"><figcaption>History<span>See what your house costs</span></figcaption></figure>
+        <figure><img src="/eaves/img/widgets.jpg" alt="Home Screen widgets showing the next task and a list of overdue and upcoming tasks" width="552" height="1200" loading="lazy"><figcaption>Widgets<span>Check things off from the Home Screen</span></figcaption></figure>
       </div>
     </section>
 
@@ -195,8 +195,8 @@
         <li><a href="/duo-dash/"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="44" height="44"><div><b>Duo Dash</b><span>Two players, one phone</span></div></a></li>
         <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
         <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
-        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
-        <li><a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
+        <li><a href="/coach-duo/"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/larder/"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
         <li><a href="/folio/"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="44" height="44"><div><b>FOLIO</b><span>A daily mystery case</span></div></a></li>
       </ul>
     </section>
@@ -205,12 +205,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

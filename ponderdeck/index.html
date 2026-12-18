@@ -11,28 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/ponderdeck/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/ponderdeck.png">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#ffc93c">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
-<style>
-  .deck { display: grid; place-items: center; min-height: 280px; }
-  .deck .c { grid-area: 1 / 1; width: min(62%, 230px); aspect-ratio: 5 / 7; border-radius: 22px; background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-  .deck .c:nth-child(1) { transform: rotate(-9deg) translate(-26px, 8px); background: color-mix(in srgb, var(--app) 22%, var(--card)); }
-  .deck .c:nth-child(2) { transform: rotate(5deg) translate(24px, 4px); }
-  .deck .c small { font: 600 .7rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .deck .c p { font: 600 1.25rem/1.25 var(--serif); margin: 0; }
-</style>
 </head>
-<body style="--app:#f2643c">
+<body style="--app:#f2643c;--bg:#ffc93c;--fg:#16130f;--pop:#e8542e;--popfg:#16130f;--accent:#c34626">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -42,7 +38,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / PonderDeck</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / PonderDeck</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -61,9 +57,10 @@
           </div>
           <p class="fine">Free to start. Unlock every deck for $2.99, one time.</p>
         </div>
-        <div class="deck" aria-hidden="true">
-          <div class="c"><small>Deck</small><p>Friends</p></div>
-          <div class="c"><small>Deck</small><p>Deeper talks</p></div>
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/ponderdeck/img/home.jpg" alt="PonderDeck home screen" width="552" height="1200">
+          <img src="/ponderdeck/img/card.jpg" alt="A PonderDeck question card" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -83,6 +80,7 @@
       <ul>
         <li><a href="#play">How to play</a></li>
         <li><a href="#access">Free vs Full Access</a></li>
+        <li><a href="#screens">Screenshots</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#help">Support</a></li>
@@ -115,6 +113,16 @@
             <tr><td>Ads or subscriptions</td><td class="yes">None</td><td class="yes">None</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <p class="eyebrow">Screenshots</p>
+      <h2 class="section-title">Take a look</h2>
+      <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+        <figure><img src="/ponderdeck/img/home.jpg" alt="PonderDeck's home screen" width="552" height="1200" loading="lazy"><figcaption>Home<span>Pick a deck and start a game</span></figcaption></figure>
+        <figure><img src="/ponderdeck/img/decks.jpg" alt="The PonderDeck deck collection, with Get to Know You free and the rest unlockable" width="552" height="1200" loading="lazy"><figcaption>The decks<span>Choose from the full collection</span></figcaption></figure>
+        <figure><img src="/ponderdeck/img/card.jpg" alt="A PonderDeck question card" width="552" height="1200" loading="lazy"><figcaption>A question<span>One question at a time</span></figcaption></figure>
       </div>
     </section>
 
@@ -159,7 +167,7 @@
       <ul class="more">
         <li><a href="/duo-dash/"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="44" height="44"><div><b>Duo Dash</b><span>Two players, one phone</span></div></a></li>
         <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
-        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/coach-duo/"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
         <li><a href="/eaves/"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="44" height="44"><div><b>Eaves</b><span>Home upkeep planner</span></div></a></li>
         <li><a href="/larder/"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
         <li><a href="/folio/"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="44" height="44"><div><b>FOLIO</b><span>A new mystery every morning</span></div></a></li>
@@ -170,12 +178,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

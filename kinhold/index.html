@@ -11,24 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/kinhold/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/kinhold.png">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#5b7883">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
-<style>
-  .icon-stage { display: grid; place-items: center; }
-  .icon-stage img { width: min(70%, 240px); height: auto; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-</style>
 </head>
-<body style="--app:#6fa0a7">
+<body style="--app:#6fa0a7;--bg:#5b7883;--fg:#ffffff;--pop:#f2c38a;--popfg:#16130f;--accent:#5b7883">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -38,7 +38,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / Kinhold</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / Kinhold</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -56,7 +56,11 @@
           </div>
           <p class="fine">Coming soon to the App Store. Free to start, with Full family access as a one-time $59.99 purchase.</p>
         </div>
-        <div class="icon-stage" aria-hidden="true"><img class="app-icon" src="/apps/icons/kinhold.png" alt="" width="240" height="240"></div>
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/kinhold/img/today.jpg" alt="Kinhold Today screen with the next step" width="552" height="1200">
+          <img src="/kinhold/img/family.jpg" alt="Kinhold Family screen with family and helpers" width="552" height="1200">
+        </div>
       </div>
     </div>
   </section>
@@ -76,6 +80,7 @@
         <li><a href="#how">How it works</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#screens">Screenshots</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#help">Support</a></li>
@@ -123,6 +128,16 @@
             <tr><td>Price</td><td>Free</td><td class="yes">$59.99 once</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <p class="eyebrow">Screenshots</p>
+      <h2 class="section-title">Take a look</h2>
+      <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+        <figure><img src="/kinhold/img/today.jpg" alt="Kinhold's Today screen" width="552" height="1200" loading="lazy"><figcaption>Today<span>The next step for your family</span></figcaption></figure>
+        <figure><img src="/kinhold/img/plan.jpg" alt="A Kinhold task explaining why it matters and the steps that help" width="552" height="1200" loading="lazy"><figcaption>A task<span>Why it matters and steps that help</span></figcaption></figure>
+        <figure><img src="/kinhold/img/family.jpg" alt="Kinhold's Family screen" width="552" height="1200" loading="lazy"><figcaption>Family<span>Bring in family and helpers</span></figcaption></figure>
       </div>
     </section>
 
@@ -176,12 +191,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

@@ -11,9 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/duo-dash/">
 <meta property="og:image" content="https://robertchilds.dev/duo-dash/img/holiday.jpg">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#e3342a">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
 <style>
@@ -29,14 +32,15 @@
 .issues-note{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
 </style>
 </head>
-<body style="--app:#c0392b">
+<body style="--app:#c0392b;--bg:#e3342a;--fg:#ffffff;--pop:#2f7bff;--popfg:#16130f;--accent:#2b71ea">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -46,7 +50,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / Duo Dash</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / Duo Dash</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -64,9 +68,10 @@
           </div>
           <p class="fine">Free to play. Full Party Pack: $2.99, one time. Requires iOS 18 or later.</p>
         </div>
-        <div class="phones" aria-hidden="true">
-          <img src="/duo-dash/img/home.jpg" alt="" width="540" height="1173">
-          <img src="/duo-dash/img/party.jpg" alt="" width="540" height="1173">
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/duo-dash/img/home.jpg" alt="Duo Dash home screen with every game mode" width="552" height="1200">
+          <img src="/duo-dash/img/party.jpg" alt="A Party Match round with each player on half the screen" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -255,9 +260,9 @@
       <ul class="more">
         <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
         <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
-        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/coach-duo/"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
         <li><a href="/eaves/"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="44" height="44"><div><b>Eaves</b><span>Home upkeep planner</span></div></a></li>
-        <li><a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
+        <li><a href="/larder/"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
         <li><a href="/folio/"><img class="app-icon" src="/apps/icons/folio.png" alt="" width="44" height="44"><div><b>FOLIO</b><span>A new mystery every morning</span></div></a></li>
       </ul>
     </section>
@@ -266,12 +271,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

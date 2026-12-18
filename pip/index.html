@@ -11,9 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/pip/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/pip.png">
-<meta name="theme-color" content="#0f171c">
+<meta name="theme-color" content="#0f4d34">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
 <style>
@@ -21,14 +24,15 @@
   .formula .ch { color: #2F7BFF; } .formula .mu { color: #E5374B; } .formula .sc { color: #F2B53A; }
 </style>
 </head>
-<body style="--app:#2fbf71">
+<body style="--app:#2fbf71;--bg:#0f4d34;--fg:#ffffff;--pop:#ffd23f;--popfg:#16130f;--accent:#0f4d34">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -38,7 +42,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / Pip &amp; Multiplier</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / Pip &amp; Multiplier</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -57,9 +61,10 @@
           </div>
           <p class="fine">Free Daily Run, with Pip Club as a one-time $2.99 purchase. Requires iOS 18 or later.</p>
         </div>
-        <div class="phones" aria-hidden="true">
-          <img src="/pip/img/table.jpg" alt="" width="540" height="1173">
-          <img src="/pip/img/score.jpg" alt="" width="540" height="1173">
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/pip/img/table.jpg" alt="Pip and Multiplier dice table mid-run" width="552" height="1200">
+          <img src="/pip/img/score.jpg" alt="A Pip and Multiplier scoring moment" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -191,7 +196,7 @@
         <li><a href="/eaves/"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="44" height="44"><div><b>Eaves</b><span>Home upkeep, planned</span></div></a></li>
         <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
         <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
-        <li><a href="/apps/#larder"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
+        <li><a href="/larder/"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
       </ul>
     </section>
   </div>
@@ -199,12 +204,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

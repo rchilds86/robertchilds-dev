@@ -11,20 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/larder/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/larder.png">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#ffb21e">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
 </head>
-<body style="--app:#f39c12">
+<body style="--app:#f39c12;--bg:#ffb21e;--fg:#16130f;--pop:#d8341f;--popfg:#ffffff;--accent:#d8341f">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -34,7 +38,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / Larder</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / Larder</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -52,9 +56,10 @@
           </div>
           <p class="fine">Coming soon to the App Store. Free for up to 10 recipes, with Larder Unlock as a one-time $4.99 purchase.</p>
         </div>
-        <div class="phones" aria-hidden="true">
-          <img src="/larder/img/recipes.jpg" alt="" width="552" height="1200">
-          <img src="/larder/img/recipe.jpg" alt="" width="552" height="1200">
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/larder/img/recipes.jpg" alt="Larder recipes you can cook now" width="552" height="1200">
+          <img src="/larder/img/pantry.jpg" alt="Larder pantry with use-by dates" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -189,12 +194,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>

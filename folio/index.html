@@ -11,39 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robertchilds.dev/folio/">
 <meta property="og:image" content="https://robertchilds.dev/apps/icons/folio.png">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#20304f">
 <link rel="icon" type="image/png" href="/assets/logo-128.png">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/app-page.css">
-<style>
-  /* Case file hero: an indigo folder with a cotton-paper dossier and a wax seal */
-  .dossier { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 4 / 4.6; }
-  .dossier .folder { position: absolute; inset: 6% 0 0 8%; border-radius: 6px 18px 18px 18px; background: linear-gradient(160deg, #26316a, #1A234E 60%, #131a3b); box-shadow: 0 24px 60px rgba(0,0,0,.55); transform: rotate(4deg); }
-  .dossier .folder::before { content: ""; position: absolute; left: 0; top: -22px; width: 42%; height: 26px; border-radius: 10px 10px 0 0; background: #26316a; }
-  .dossier .paper { position: absolute; inset: 0 10% 8% 0; border-radius: 4px; background: #F6EFE0; color: #241E1A; padding: 26px 26px 22px; transform: rotate(-3deg); box-shadow: 0 14px 34px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 10px; }
-  .dossier .paper small { font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8a7a68; }
-  .dossier .paper .no { font: 600 2.1rem/1 var(--serif); color: #1A234E; letter-spacing: -.01em; }
-  .dossier .paper .rule { height: 2px; background: #D13B2B; width: 48px; border-radius: 2px; margin: 2px 0 6px; }
-  .dossier .paper .ln { height: 8px; border-radius: 4px; background: rgba(36,30,26,.12); }
-  .dossier .paper .ln.s { width: 62%; }
-  .dossier .paper .ln.x { position: relative; width: 78%; }
-  .dossier .paper .ln.x::after { content: ""; position: absolute; left: -4px; right: -4px; top: 3px; height: 2px; background: #D13B2B; transform: rotate(-1deg); }
-  .dossier .paper .ln.m { width: 88%; }
-  .dossier .paper .foot { margin-top: auto; white-space: nowrap; font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8a7a68; }
-  .dossier .seal { position: absolute; right: -1%; bottom: 3%; width: 38%; aspect-ratio: 1; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 36% 32%, #ef6a57, #D13B2B 45%, #9a2418 80%); box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 -6px 12px rgba(0,0,0,.25); display: grid; place-items: center; }
-  .dossier .seal span { width: 72%; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,255,255,.28); display: grid; place-items: center; font: 600 clamp(2rem, 6vw, 2.9rem)/1 var(--serif); color: #fbe1db; text-shadow: 0 -1px 0 rgba(0,0,0,.25); }
-  @media (max-width: 600px) { .dossier { width: min(86%, 300px); } }
-</style>
 </head>
-<body style="--app:#d13b2b">
+<body style="--app:#d13b2b;--bg:#20304f;--fg:#ffffff;--pop:#e0352b;--popfg:#ffffff;--accent:#20304f">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-nav">
   <div class="wrap">
-    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="34" height="34">Robert Childs</a>
+    <a class="home" href="/"><img src="/assets/logo-128.png" alt="" width="38" height="38"><span>Robert Childs</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/apps/" aria-current="page">Apps</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#how">How I build</a></li>
         <li><a href="/#about">About</a></li>
       </ul>
     </nav>
@@ -53,7 +38,7 @@
 <main id="main">
   <section class="app-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/apps/">Apps</a> / FOLIO</p>
+      <p class="crumbs"><a href="/#apps">Apps</a> / FOLIO</p>
       <div class="app-hero">
         <div>
           <div class="app-id">
@@ -71,20 +56,10 @@
           </div>
           <p class="fine">Coming soon to the App Store. Case #042 and the daily Micro-Cipher are free. Requires iOS 18 or later.</p>
         </div>
-        <div class="dossier" aria-hidden="true">
-          <div class="folder"></div>
-          <div class="paper">
-            <small>Case file</small>
-            <div class="no">No. 042</div>
-            <div class="rule"></div>
-            <div class="ln m"></div>
-            <div class="ln x"></div>
-            <div class="ln s"></div>
-            <div class="ln m"></div>
-            <div class="ln x"></div>
-            <div class="foot">Mystery Almanac</div>
-          </div>
-          <div class="seal"><span>F</span></div>
+        <div class="pics">
+          <span class="blob" aria-hidden="true"></span>
+          <img src="/folio/img/clasp.jpg" alt="FOLIO's brass cipher clasp on Case #042" width="552" height="1200">
+          <img src="/folio/img/how-to.jpg" alt="FOLIO's guide to cracking a case" width="552" height="1200">
         </div>
       </div>
     </div>
@@ -105,6 +80,7 @@
         <li><a href="#play">How to play</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#almanac">Pricing</a></li>
+        <li><a href="#screens">Screenshots</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#help">Support</a></li>
@@ -160,6 +136,15 @@
       <p class="notice"><b>About memberships.</b> FOLIO Almanac renews automatically unless canceled at least 24 hours before the end of the current period, including the free trial. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings.</p>
     </section>
 
+    <section class="block" id="screens">
+      <p class="eyebrow">Screenshots</p>
+      <h2 class="section-title">Take a look</h2>
+      <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+        <figure><img src="/folio/img/clasp.jpg" alt="The brass cipher clasp on FOLIO's Case #042" width="552" height="1200" loading="lazy"><figcaption>The clasp<span>Crack the cipher on Case #042</span></figcaption></figure>
+        <figure><img src="/folio/img/how-to.jpg" alt="FOLIO's guide to cracking a case" width="552" height="1200" loading="lazy"><figcaption>How to play<span>How to crack a case</span></figcaption></figure>
+      </div>
+    </section>
+
     <section class="block" id="faq">
       <p class="eyebrow">FAQ</p>
       <h2 class="section-title">Common questions</h2>
@@ -204,7 +189,7 @@
         <li><a href="/duo-dash/"><img class="app-icon" src="/apps/icons/duo-dash.png" alt="" width="44" height="44"><div><b>Duo Dash</b><span>Two players, one phone</span></div></a></li>
         <li><a href="/hushhead/"><img class="app-icon" src="/apps/icons/hushhead.png" alt="" width="44" height="44"><div><b>HushHead</b><span>A private migraine diary</span></div></a></li>
         <li><a href="/ponderdeck/"><img class="app-icon" src="/apps/icons/ponderdeck.png" alt="" width="44" height="44"><div><b>PonderDeck</b><span>Conversation cards</span></div></a></li>
-        <li><a href="/apps/#coach-duo"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
+        <li><a href="/coach-duo/"><img class="app-icon" src="/apps/icons/coach-duo.svg" alt="" width="44" height="44"><div><b>Coach Duo</b><span>Game day for youth soccer</span></div></a></li>
         <li><a href="/eaves/"><img class="app-icon" src="/apps/icons/eaves.png" alt="" width="44" height="44"><div><b>Eaves</b><span>Home upkeep planner</span></div></a></li>
         <li><a href="/larder/"><img class="app-icon" src="/apps/icons/larder.png" alt="" width="44" height="44"><div><b>Larder</b><span>Pantry and recipes</span></div></a></li>
       </ul>
@@ -214,12 +199,13 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="brand"><img src="/assets/logo-128.png" alt="" width="28" height="28">Robert Childs</span>
+    <span class="brand"><img src="/assets/logo-128.png" alt="" width="30" height="30">Robert Childs</span>
     <ul>
-      <li><a href="/apps/">Apps</a></li>
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/#how">How I build</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <span>&copy; 2026 Robert Childs &middot; Durham, NC</span>
+    <span>&copy; 2026 Robert Childs, Durham, NC</span>
   </div>
 </footer>
 <script src="/assets/app-page.js"></script>
