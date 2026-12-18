@@ -28,7 +28,8 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--ring, var(--ink)); outline-offset: 3px; border-radius: 6px; }
+.app-head, .gallery, .banner, .help-box { --ring: var(--fg); }
 .skip { position: absolute; left: -999px; top: 10px; z-index: 50; background: var(--gold); color: var(--ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; }
 .skip:focus { left: 12px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 max(4vw, 20px); }
