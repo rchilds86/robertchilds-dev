@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe — Larder</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A recipe shared from Larder: Pantry &amp; Recipes, ready for Start Cooking on HomeView.">
+<meta name="theme-color" content="#161513">
+<link rel="icon" type="image/png" href="/apps/icons/larder.png">
+<link rel="apple-touch-icon" href="/apps/icons/larder.png">
+<!--
+  Cook on HomeView page for Larder 1.1.
+  The recipe travels in the part of the link after the #, which browsers never send to the server.
+  Link format:  https://robertchilds.dev/larder/cook/#r=<payload>
+  payload = base64url (no padding) of raw DEFLATE (RFC 1951, no zlib header) of UTF-8 JSON:
+    { "v": 1,                      required, format version
+      "n": "Title",                required
+      "y": "4 servings",           optional, yield text
+      "p": 15, "c": 30, "t": 45,   optional, prep / cook / total minutes
+      "i": ["2 cups flour", ...],  required, ingredient lines
+      "s": ["Heat the oven.", ...],required, step lines
+      "m": "https://...jpg",       optional, https photo URL (web-imported recipes only)
+      "u": "https://...",          optional, https source page
+      "a": "Source name" }         optional
+  Swift: (data as NSData).compressed(using: .zlib) produces raw DEFLATE.
+  "#j=<base64url UTF-8 JSON>" (uncompressed) is also accepted, for testing.
+-->
+<style>
+  :root {
+    --bg: #FBF8F2; --card: #FFFFFF; --text: #161513; --muted: #5C574E; --head: #161513;
+    --accent: #B8301B; --accent-soft: #FBE3DC; --border: #E7E1D6;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110; --card: #1F1D1A; --text: #FBF8F2; --muted: #C9C2B6; --head: #FBF8F2;
+      --accent: #F2B01E; --accent-soft: #2E2924; --border: #3A352E;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; color: var(--muted); font: 500 13px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 4px 12px rgba(22,21,19,.18); }
+  h1 { font: 600 clamp(32px, 6vw, 44px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 24px/1.25 var(--serif); color: var(--head); margin: 0 0 12px; }
+  .photo { width: 100%; max-height: 420px; object-fit: cover; border-radius: 16px; margin: 0 0 20px; display: block; background: var(--accent-soft); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 16px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 0 24px; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .meta:empty { display: none; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 16px; }
+  ul.ing { margin: 0; padding-left: 22px; }
+  ul.ing li { margin-bottom: 6px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 16px; }
+  ol.steps li:last-child { margin-bottom: 0; }
+  ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 15px/30px var(--sans); text-align: center; font-variant-numeric: tabular-nums; }
+  .source { margin-top: 20px; color: var(--muted); font-size: 15px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .empty { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+  .empty p { margin: 0 0 10px; color: var(--muted); }
+  .empty p:last-child { margin-bottom: 0; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/apps/icons/larder.png" alt="" width="36" height="36"><span>Shared from Larder</span></div>
+
+  <main id="recipe" hidden>
+    <h1 id="title"></h1>
+    <img id="photo" class="photo" alt="" hidden>
+    <p id="meta" class="meta"></p>
+    <section aria-labelledby="ing-h">
+      <h2 id="ing-h">Ingredients</h2>
+      <ul id="ingredients" class="ing"></ul>
+    </section>
+    <section aria-labelledby="steps-h">
+      <h2 id="steps-h">Steps</h2>
+      <ol id="steps" class="steps"></ol>
+    </section>
+    <p id="source" class="source" hidden></p>
+  </main>
+
+  <div id="empty" class="empty" hidden>
+    <h1>No recipe here yet</h1>
+    <p>This page shows a recipe sent from Larder. In Larder, open a recipe, tap the share button and choose <b>Cook on HomeView</b>.</p>
+    <p>The recipe travels inside the link itself, so it never reaches this website's server.</p>
+  </div>
+
+  <footer>
+    <p><a href="/larder/">Larder: Pantry &amp; Recipes</a> &middot; <a href="/larder/privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var MAX_ITEMS = 200, MAX_TEXT = 2000;
+
+  function b64urlToBytes(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function inflateRaw(bytes) {
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
+  function str(v) { return typeof v === "string" ? v.trim().slice(0, MAX_TEXT) : ""; }
+  function mins(v) { return (typeof v === "number" && isFinite(v) && v > 0 && v < 100000) ? Math.round(v) : 0; }
+  function lines(v) { return Array.isArray(v) ? v.map(str).filter(Boolean).slice(0, MAX_ITEMS) : []; }
+  function httpsURL(v) {
+    var s = str(v);
+    if (!s) return "";
+    try { var u = new URL(s); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; }
+  }
+
+  function clean(raw) {
+    if (!raw || typeof raw !== "object" || raw.v !== 1) return null;
+    var r = {
+      name: str(raw.n), yield: str(raw.y),
+      prep: mins(raw.p), cook: mins(raw.c), total: mins(raw.t),
+      ingredients: lines(raw.i), steps: lines(raw.s),
+      image: httpsURL(raw.m), source: httpsURL(raw.u), author: str(raw.a)
+    };
+    if (!r.name || (!r.ingredients.length && !r.steps.length)) return null;
+    if (!r.total && (r.prep || r.cook)) r.total = r.prep + r.cook;
+    return r;
+  }
+
+  function iso(m) { return "PT" + (m >= 60 ? Math.floor(m / 60) + "H" : "") + (m % 60 ? (m % 60) + "M" : ""); }
+  function human(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + " hr" : "") + (h && r ? " " : "") + (r ? r + " min" : ""); }
+
+  function jsonLD(r) {
+    var o = {
+      "@context": "https://schema.org",
+      "@type": "Recipe",
+      "name": r.name,
+      "recipeIngredient": r.ingredients,
+      "recipeInstructions": r.steps.map(function (t, i) { return { "@type": "HowToStep", "position": i + 1, "text": t }; })
+    };
+    if (r.yield) o.recipeYield = r.yield;
+    if (r.prep) o.prepTime = iso(r.prep);
+    if (r.cook) o.cookTime = iso(r.cook);
+    if (r.total) o.totalTime = iso(r.total);
+    if (r.image) o.image = [r.image];
+    if (r.author) o.author = { "@type": "Organization", "name": r.author };
+    if (r.source) o.isBasedOn = r.source;
+    return JSON.stringify(o).replace(/</g, "\\u003c");
+  }
+
+  function el(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
+
+  function render(r) {
+    document.title = r.name + " — Larder";
+    document.getElementById("title").textContent = r.name;
+
+    var meta = document.getElementById("meta");
+    [["Makes", r.yield], ["Prep", r.prep && human(r.prep)], ["Cook", r.cook && human(r.cook)], ["Total", r.total && human(r.total)]]
+      .forEach(function (p) {
+        if (!p[1]) return;
+        var span = document.createElement("span");
+        span.appendChild(el("strong", p[0] + ": "));
+        span.appendChild(document.createTextNode(p[1]));
+        meta.appendChild(span);
+      });
+
+    var ing = document.getElementById("ingredients");
+    r.ingredients.forEach(function (t) { ing.appendChild(el("li", t)); });
+    if (!r.ingredients.length) ing.closest("section").hidden = true;
+    var steps = document.getElementById("steps");
+    r.steps.forEach(function (t) { steps.appendChild(el("li", t)); });
+    if (!r.steps.length) steps.closest("section").hidden = true;
+
+    if (r.image) {
+      var img = document.getElementById("photo");
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.hidden = true; };
+      img.src = r.image; img.alt = r.name; img.hidden = false;
+    }
+    if (r.source) {
+      var src = document.getElementById("source"), a = document.createElement("a");
+      a.href = r.source; a.rel = "noopener noreferrer nofollow";
+      a.textContent = r.author || new URL(r.source).hostname.replace(/^www\./, "");
+      src.appendChild(document.createTextNode("Original recipe: "));
+      src.appendChild(a);
+      src.hidden = false;
+    }
+
+    var ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = jsonLD(r);
+    document.head.appendChild(ld);
+
+    document.getElementById("recipe").hidden = false;
+  }
+
+  async function decode(hash) {
+    var params = new URLSearchParams(hash.replace(/^#/, ""));
+    var r = params.get("r"), j = params.get("j"), bytes;
+    if (r) bytes = await inflateRaw(b64urlToBytes(r));
+    else if (j) bytes = b64urlToBytes(j);
+    else return null;
+    return clean(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+
+  async function load() {
+    var recipe = null;
+    try { recipe = await decode(location.hash); } catch (e) { recipe = null; }
+    if (recipe) render(recipe); else document.getElementById("empty").hidden = false;
+  }
+
+  window.addEventListener("hashchange", function () { location.reload(); });
+  load();
+})();
+</script>
+</body>
+</html>
