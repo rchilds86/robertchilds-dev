@@ -1,0 +1,21 @@
+{
+  // robertchilds.dev: static site plus one small Worker for Larder's
+  // "Cook on HomeView" short links. Static files are served first; the Worker
+  // only runs for paths that have no file (the short-link API and pages).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "robertchilds-dev",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    // Recipes shared from Larder, each kept for 24 hours then deleted automatically.
+    { "binding": "LARDER_RECIPES", "id": "KV_NAMESPACE_ID" }
+  ],
+  "ratelimits": [
+    // At most 10 new short links per visitor per minute, to stop abuse.
+    { "name": "SHARE_LIMIT", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

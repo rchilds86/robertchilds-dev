@@ -1,0 +1,10 @@
+.git
+.DS_Store
+**/.DS_Store
+worker
+wrangler.jsonc
+.assetsignore
+node_modules
+package.json
+package-lock.json
+.wrangler
