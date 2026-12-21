@@ -12,7 +12,7 @@
   },
   "kv_namespaces": [
     // Recipes shared from Larder, each kept for 24 hours then deleted automatically.
-    { "binding": "LARDER_RECIPES", "id": "KV_NAMESPACE_ID" }
+    { "binding": "LARDER_RECIPES", "id": "2726956fbfe045c183d869da57315258" }
   ],
   "ratelimits": [
     // At most 10 new short links per visitor per minute, to stop abuse.
