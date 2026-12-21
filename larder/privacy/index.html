@@ -91,7 +91,7 @@
     <p class="eyebrow">Privacy Policy</p>
     <h1>What's in your kitchen stays in your kitchen.</h1>
     <p class="lede">Larder is private by default. No account, no ads, no analytics and no tracking. Here's exactly what happens with your data, in plain English.</p>
-    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026 (updated for Larder 1.1)</span><span><strong>Developer:</strong> Robert Childs</span></p>
   </header>
 
   <div class="glance" aria-labelledby="glance-title">
@@ -99,6 +99,7 @@
     <ul>
       <li>No account or sign-in</li>
       <li>No personal data collected, sold, or shared</li>
+      <li class="yes">Recipes you send to HomeView are deleted after 24 hours</li>
       <li>No third-party ads</li>
       <li>No analytics, crash-reporting, or tracking SDKs</li>
       <li class="yes">Your recipes and pantry stay on your devices</li>
@@ -108,11 +109,13 @@
 
   <nav class="toc" aria-label="On this page">
     <ol>
-      <li><a href="#overview">Overview &amp; zero data collection</a></li>
+      <li><a href="#overview">Overview &amp; minimal data</a></li>
       <li><a href="#local-storage">What Larder stores &amp; where</a></li>
       <li><a href="#icloud">iCloud sync</a></li>
       <li><a href="#import">Importing recipes from the web</a></li>
-      <li><a href="#photos">Receipt photos</a></li>
+      <li><a href="#photos">Receipt &amp; recipe photos</a></li>
+      <li><a href="#barcodes">Barcode scanning</a></li>
+      <li><a href="#homeview">Cook on HomeView</a></li>
       <li><a href="#notifications">Cook Mode timers</a></li>
       <li><a href="#siri">Siri &amp; Shortcuts</a></li>
       <li><a href="#purchases">Larder Unlock &amp; payments</a></li>
@@ -123,11 +126,11 @@
   </nav>
 
   <section id="overview">
-    <h2><span class="num">1.</span>Overview &amp; Zero Data Collection</h2>
+    <h2><span class="num">1.</span>Overview &amp; Minimal Data</h2>
     <p>Larder is designed to be private by default.</p>
     <ul>
       <li>We do <strong>not</strong> require account creation or sign-in.</li>
-      <li>We do <strong>not</strong> collect, sell, or share personal data. The developer has no server and never receives your information.</li>
+      <li>We do <strong>not</strong> collect, sell, or share personal data. The only thing that ever reaches the developer's website is a recipe you choose to send to HomeView, and it's deleted after 24 hours (see <a href="#homeview">Cook on HomeView</a>).</li>
       <li>We do <strong>not</strong> display third-party ads.</li>
       <li>We do <strong>not</strong> include any third-party analytics, crash-reporting, or tracking SDKs. Larder's privacy manifest declares <code>NSPrivacyTracking = false</code>.</li>
     </ul>
@@ -136,7 +139,7 @@
   <section id="local-storage">
     <h2><span class="num">2.</span>What Larder Stores &amp; Where</h2>
     <p>Everything you add to Larder is stored on your device: your recipes (title, ingredients, steps, servings, times, the web link and photo link of an imported recipe, and its cover color), your pantry items (name, aisle, where they're kept, quantity, staple, and use-by date), and The List.</p>
-    <p>This data lives in an App Group container on your device (<code>group.com.robertchilds.larder</code>), so Larder's Share extension can save recipes from Safari. A few simple settings, such as whether you've seen the welcome tour and whether Larder Unlock is active, are kept in <code>UserDefaults</code>. None of it leaves your device except through your own iCloud, described below.</p>
+    <p>This data lives in an App Group container on your device (<code>group.com.robertchilds.larder</code>), so Larder's Share extension can save recipes from Safari. A few simple settings, such as whether you've seen the welcome tour and whether Larder Unlock is active, are kept in <code>UserDefaults</code>. None of it leaves your device except through your own iCloud, or when you choose a feature described below, such as Cook on HomeView.</p>
   </section>
 
   <section id="icloud">
@@ -153,33 +156,49 @@
   </section>
 
   <section id="photos">
-    <h2><span class="num">5.</span>Receipt Photos</h2>
-    <p>When you scan a grocery receipt, you pick the photo yourself through Apple's photo picker, so Larder never gets access to the rest of your library. The text is read on your device with Apple's Vision framework. The photo isn't saved or sent anywhere. Only the items you choose to add are saved to your pantry.</p>
+    <h2><span class="num">5.</span>Receipt &amp; Recipe Photos</h2>
+    <p>When you scan a grocery receipt or add a recipe from a photo, you take the picture with Larder's camera or pick it yourself through Apple's photo picker, so Larder never gets access to the rest of your library. The text is read on your device with Apple's Vision framework (and, on devices that support it, Apple's on-device language model). The photo isn't saved or sent anywhere. Only the items or recipe you choose to save are kept.</p>
+  </section>
+  <section id="barcodes">
+    <h2><span class="num">6.</span>Barcode Scanning</h2>
+    <p>When you scan a product's barcode to add it to your pantry, the barcode is read on your device. To fill in the product's name, Larder sends only the barcode number to <a href="https://world.openfoodfacts.org/">Open Food Facts</a>, a free public food database, and gets the name back. Nothing else is sent, and nothing is ever added to Open Food Facts. Open Food Facts sees an ordinary web request, as it would from Safari.</p>
+    <p>If you type a name for a barcode it doesn't know, Larder remembers that pairing on your device so the next scan works offline.</p>
+  </section>
+  <section id="homeview">
+    <h2><span class="num">7.</span>Cook on HomeView</h2>
+    <p>When you choose <b>Cook on HomeView</b>, Larder sends that one recipe (its title, ingredients, steps, times and, for recipes imported from the web, the web link and photo link) to Larder's website at robertchilds.dev. The website gives back a short link that opens the recipe in Safari, so you can hand it to Apple HomeView.</p>
+    <ul>
+      <li>The recipe is <strong>deleted automatically after 24 hours</strong>.</li>
+      <li>Nothing that identifies you is sent or stored: no name, account, device ID or location. Your own photos are never uploaded.</li>
+      <li>The website doesn't log recipe text and doesn't use it for anything except showing that page. Pages are hidden from search engines.</li>
+      <li>Anyone with the short link can open the recipe until it expires, so share it only where you want it seen.</li>
+    </ul>
+    <p>The website runs on Cloudflare, which handles the request under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. Nothing is sent unless you choose Cook on HomeView.</p>
   </section>
 
   <section id="notifications">
-    <h2><span class="num">6.</span>Cook Mode Timers</h2>
+    <h2><span class="num">8.</span>Cook Mode Timers</h2>
     <p>Timers in Cook Mode use local notifications scheduled on your device, so you hear when a step is done. Larder doesn't use a push notification server and never sends marketing messages. You can turn them off in <span class="path">iOS Settings &rarr; Notifications &rarr; Larder</span>.</p>
   </section>
 
   <section id="siri">
-    <h2><span class="num">7.</span>Siri &amp; Shortcuts</h2>
+    <h2><span class="num">9.</span>Siri &amp; Shortcuts</h2>
     <p>Larder's shortcuts, <b>Add to The List</b> and <b>What Can I Make</b>, run on your device. When you use them with Siri, your request is handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
   </section>
 
   <section id="purchases">
-    <h2><span class="num">8.</span>Larder Unlock &amp; Payments (StoreKit 2)</h2>
+    <h2><span class="num">10.</span>Larder Unlock &amp; Payments (StoreKit 2)</h2>
     <p>The optional one-time <strong>Larder Unlock</strong> purchase is processed entirely by Apple through the App Store. We never receive or store your name, Apple Account, billing address, or payment card information.</p>
     <p>Larder checks your purchase on your device with StoreKit so it knows whether to lift the recipe limit. That check happens between your device and Apple.</p>
   </section>
 
   <section id="children">
-    <h2><span class="num">9.</span>Children's Privacy</h2>
+    <h2><span class="num">11.</span>Children's Privacy</h2>
     <p>Because Larder does not collect personal information from any user, we do not knowingly collect personal data from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
   </section>
 
   <section id="deleting">
-    <h2><span class="num">10.</span>Deleting Your Data</h2>
+    <h2><span class="num">12.</span>Deleting Your Data</h2>
     <ul>
       <li><strong>A recipe:</strong> touch and hold it in Recipes and choose <b>Delete Recipe</b>. It's removed from every device signed into your iCloud.</li>
       <li><strong>A pantry item:</strong> mark it used up, then swipe left on it under <b>Ran out</b> (or touch and hold it) and choose <b>Forget</b>.</li>
@@ -190,7 +209,7 @@
   </section>
 
   <section id="contact">
-    <h2><span class="num">11.</span>Changes &amp; Contact</h2>
+    <h2><span class="num">13.</span>Changes &amp; Contact</h2>
     <p>If this policy changes, updates will be posted on this page with an updated effective date.</p>
     <p>Questions about privacy? We're happy to help.</p>
     <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=Larder%20Privacy">Email Larder Support</a>
