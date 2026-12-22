@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Ticking Pages: Bomb Defusal</title>
+<meta name="description" content="Help with Ticking Pages: how to play, each module, strikes and stars, the daily bomb, read-aloud mode, iPhone Duo, Full Manual and troubleshooting.">
+<link rel="canonical" href="https://robertchilds.dev/ticking-pages/support/">
+<meta property="og:title" content="Support | Ticking Pages: Bomb Defusal">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Help with Ticking Pages: how to play, each module, strikes and stars, the daily bomb, read-aloud mode, iPhone Duo, Full Manual and troubleshooting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/ticking-pages/support/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/ticking-pages.png">
+<meta name="theme-color" content="#1F2940">
+<link rel="icon" type="image/png" href="/apps/icons/ticking-pages.png">
+<link rel="apple-touch-icon" href="/apps/icons/ticking-pages.png">
+<style>
+  :root {
+    --bg: #F6EDD7; --card: #FFFCF2; --text: #1F2940; --muted: #4D5670; --head: #1F2940;
+    --accent: #B3261F; --on-accent: #FFFFFF; --accent-soft: #FBDDD3; --border: #E0CFA6;
+    --serif: "American Typewriter", ui-serif, "New York", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1524; --card: #172033; --text: #EDE4CF; --muted: #BDB8AA; --head: #F6EDD7;
+      --accent: #FF8A7E; --on-accent: #0E1524; --accent-soft: #3A2430; --border: #2E3A54;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(31,41,64,.25); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; letter-spacing: -0.005em; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 16px 0 4px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .glance { background: #1F2940; color: #F7F6F2; border-radius: 16px; padding: 24px 26px; margin: 30px 0 34px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: var(--card); border: 1px solid var(--border); } }
+  .glance::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #FFD27A, #F2542D 55%, #B8361A); opacity: .9; }
+  .glance h2 { color: #F7F6F2; font-size: 20px; margin-bottom: 12px; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; position: relative; z-index: 1; }
+  @media (min-width: 620px) { .glance ul { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
+  .glance li { margin: 0; padding-left: 26px; position: relative; font-size: 16px; }
+  .glance li::before { content: "\2715"; position: absolute; left: 0; top: 1px; color: #F08A68; font-weight: 700; }
+  .glance li.yes::before { content: "\2713"; color: #9FD3A8; }
+  .toc { margin: 0 0 30px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; font-size: 15px; }
+  .toc li { break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; scroll-margin-top: 16px; }
+  .path { font-weight: 600; }
+  .notice { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 30px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 6px 10px 4px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/ticking-pages.png" alt="" width="44" height="44"><span>Ticking Pages<small>Bomb Defusal</small></span></div>
+    <nav class="pages" aria-label="Ticking Pages pages">
+      <a href="/ticking-pages/privacy/">Privacy</a>
+      <a href="/ticking-pages/support/" class="active" aria-current="page">Support</a>
+    </nav>
+    <p class="eyebrow">Support</p>
+    <h1>Help with Ticking Pages.</h1>
+    <p class="lede">How to play, the modules, stars, the daily bomb, read-aloud mode, iPhone Duo and Full Manual.</p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#modules">The modules</a></li>
+      <li><a href="#stars">Strikes &amp; stars</a></li>
+      <li><a href="#daily">The daily bomb</a></li>
+      <li><a href="#reading">Read-aloud mode</a></li>
+      <li><a href="#duo">iPhone Duo</a></li>
+      <li><a href="#purchase">Full Manual</a></li>
+      <li><a href="#settings">Settings &amp; accessibility</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="start">
+    <h2><span class="num">1.</span>Getting started</h2>
+    <p>Tap <strong>Campaign</strong>, pick a bomb and tap <strong>Start the clock</strong>. Look at a module on the bomb, open its chapter in the manual with the colored tabs, and work out which rule applies. Many rules ask about the casing: its paint, the animal sticker and the lot number on the tag.</p>
+    <p>The manual is new on every attempt, so an answer that worked last time may be wrong this time.</p>
+  </section>
+
+  <section id="modules">
+    <h2><span class="num">2.</span>The modules</h2>
+    <ul>
+      <li><strong>Wire Loom:</strong> check each wire against the rule for its color, and cut only the ones that must go.</li>
+      <li><strong>Switch Bank:</strong> set the switches to match the lamp's row, then pull the lever.</li>
+      <li><strong>Glyph Pad:</strong> press the four symbols in order of their value.</li>
+      <li><strong>Combo Dial:</strong> spin to each number and tap <strong>Click in</strong>.</li>
+      <li><strong>Signal Lights:</strong> answer each bulb with the button the chart names.</li>
+      <li><strong>Typewriter:</strong> find the word in the codebook and type its three letters.</li>
+      <li><strong>Pressure Gauge:</strong> tap <strong>Vent</strong> while the needle is in the right band.</li>
+      <li><strong>Circuit Maze:</strong> drag from the green light to the flag. The walls show only on the manual's map, and the compass shows which way the board is turned.</li>
+    </ul>
+  </section>
+
+  <section id="stars">
+    <h2><span class="num">3.</span>Strikes &amp; stars</h2>
+    <p>A mistake is a strike and costs 15 seconds. Three strikes, or running out of time, and the bomb goes off in a puff of confetti.</p>
+    <p>You get one star for defusing the bomb, two with no more than one strike, and three with no strikes and at least a third of the clock left. Each bomb opens after you defuse the one before it, and you can replay any of them for more stars.</p>
+  </section>
+
+  <section id="daily">
+    <h2><span class="num">4.</span>The daily bomb</h2>
+    <p>A new bomb arrives every day at midnight where you are, and it's the same for everyone on that date. The daily bomb is part of Full Manual.</p>
+  </section>
+
+  <section id="reading">
+    <h2><span class="num">5.</span>Read-aloud mode</h2>
+    <p>Turn on <strong>Read-aloud mode</strong> before you start a bomb. You see only the bomb, and a friend reads you the rules:</p>
+    <ul>
+      <li>Your friend opens Ticking Pages on their own iPhone and taps <strong>Read a manual</strong>.</li>
+      <li>They type the edition code from your bomb's timer, for example AB-C23, and get the same manual.</li>
+      <li>No second iPhone? Open the manual in <strong>Read a manual</strong> first, then share or print it as a PDF.</li>
+    </ul>
+  </section>
+
+  <section id="duo">
+    <h2><span class="num">6.</span>iPhone Duo</h2>
+    <p>Open your iPhone Duo like a book to put the manual on the left page and the bomb on the right. When it's closed, and on every other iPhone, tap the <strong>Manual</strong> and <strong>Bomb</strong> tabs or swipe to flip between them.</p>
+  </section>
+
+  <section id="purchase">
+    <h2><span class="num">7.</span>Full Manual</h2>
+    <p>The first three bombs are free. Full Manual is a one-time $4.99 purchase that unlocks the rest of the campaign, every module and the daily bomb, with no subscription and no ads. To restore it on a new device, tap <strong>Daily bomb</strong> on the title screen, then <strong>Restore purchase</strong>, while signed in with the same Apple Account you bought with.</p>
+  </section>
+
+  <section id="settings">
+    <h2><span class="num">8.</span>Settings &amp; accessibility</h2>
+    <ul>
+      <li>Turn sound effects and haptics on or off in Settings. Sounds follow the silent switch.</li>
+      <li>With VoiceOver on, the pressure gauge's needle holds still. Swipe up or down to move it a band, then vent.</li>
+      <li>Reduce Motion calms the shakes, sways and confetti. Differentiate Without Color adds color names to the wires.</li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2><span class="num">9.</span>Troubleshooting</h2>
+    <ul>
+      <li><strong>A bomb is locked:</strong> defuse the one before it first. Bombs after the third also need Full Manual.</li>
+      <li><strong>An edition code doesn't work:</strong> it's five letters and numbers. Codes never use the letters I or O, or the numbers 0 and 1.</li>
+      <li><strong>Purchase not showing:</strong> use Restore purchase with the Apple Account you bought with.</li>
+      <li><strong>Progress after reinstalling:</strong> stars and progress are stored on your iPhone, so deleting the app clears them. Your purchase can be restored.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">10.</span>Contact</h2>
+    <p>Questions, bugs or ideas? Email and include your iPhone model and iOS version.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=Ticking%20Pages%20Support">Email Ticking Pages Support</a>
+    <a class="btn ghost" href="/ticking-pages/privacy/">Privacy Policy</a>
+    <p style="margin-top:12px"><strong>Email:</strong> poles_maned_1e@icloud.com</p>
+    <p>Ticking Pages is a puzzle game about cartoon toys. Nothing in it describes a real device.</p>
+  </section>
+
+  <footer>
+    <p>Ticking Pages: Bomb Defusal<br><a href="/ticking-pages/privacy/">Privacy</a> &middot; <a href="/ticking-pages/support/">Support</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="/#apps">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
