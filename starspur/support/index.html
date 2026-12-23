@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Starspur: Space Western</title>
+<meta name="description" content="Help with Starspur: getting started, jobs, road events and standing, fights, crew, the ship, iPhone Duo, Full Frontier and troubleshooting.">
+<link rel="canonical" href="https://robertchilds.dev/starspur/support/">
+<meta property="og:title" content="Support | Starspur: Space Western">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Help with Starspur: getting started, jobs, road events and standing, fights, crew, the ship, iPhone Duo, Full Frontier and troubleshooting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/starspur/support/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/starspur.png">
+<meta name="theme-color" content="#2A1A3E">
+<link rel="icon" type="image/png" href="/apps/icons/starspur.png">
+<link rel="apple-touch-icon" href="/apps/icons/starspur.png">
+<style>
+  :root {
+    --bg: #F3E3C3; --card: #FBF1DC; --text: #2A1A3E; --muted: #5E4458; --head: #2A1A3E;
+    --accent: #B5372A; --on-accent: #FFFFFF; --accent-soft: #F6D3C6; --border: #C9A97A;
+    --serif: Rockwell, "American Typewriter", ui-serif, "New York", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1029; --card: #2A1838; --text: #F3E3C3; --muted: #CDB89C; --head: #F3E3C3;
+      --accent: #FF7A5C; --on-accent: #1C1029; --accent-soft: #4A2350; --border: #5A3466;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(42,26,62,.3); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; letter-spacing: -0.005em; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 16px 0 4px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .glance { background: #2A1A3E; color: #F7F6F2; border-radius: 16px; padding: 24px 26px; margin: 30px 0 34px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: var(--card); border: 1px solid var(--border); } }
+  .glance::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #FFE2A0, #FFC76B 45%, #D2553A); opacity: .9; }
+  .glance h2 { color: #F7F6F2; font-size: 20px; margin-bottom: 12px; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; position: relative; z-index: 1; }
+  @media (min-width: 620px) { .glance ul { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
+  .glance li { margin: 0; padding-left: 26px; position: relative; font-size: 16px; }
+  .glance li::before { content: "\2715"; position: absolute; left: 0; top: 1px; color: #F08A68; font-weight: 700; }
+  .glance li.yes::before { content: "\2713"; color: #9FD3A8; }
+  .toc { margin: 0 0 30px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; font-size: 15px; }
+  .toc li { break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; scroll-margin-top: 16px; }
+  .path { font-weight: 600; }
+  .notice { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 30px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 6px 10px 4px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/starspur.png" alt="" width="44" height="44"><span>Starspur<small>Space Western</small></span></div>
+    <nav class="pages" aria-label="Starspur pages">
+      <a href="/starspur/privacy/">Privacy</a>
+      <a href="/starspur/support/" class="active" aria-current="page">Support</a>
+    </nav>
+    <p class="eyebrow">Support</p>
+    <h1>Help with Starspur.</h1>
+    <p class="lede">How to play: jobs, road events, the wreck, the trail and the standoff, fights, crew, iPhone Duo and Full Frontier.</p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#jobs">Jobs on the board</a></li>
+      <li><a href="#road">Road events &amp; standing</a></li>
+      <li><a href="#fights">Fights</a></li>
+      <li><a href="#crew">Crew</a></li>
+      <li><a href="#ship">The ship &amp; travel</a></li>
+      <li><a href="#duo">iPhone Duo &amp; iPad</a></li>
+      <li><a href="#purchase">Full Frontier</a></li>
+      <li><a href="#settings">Settings &amp; accessibility</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="start">
+    <h2><span class="num">1.</span>Getting started</h2>
+    <p>Tap <strong>Ride out</strong>, name your captain and board the Lucky Peg. The engine bay's wiring is down, so the first job is a repair: drag a wire from each lettered terminal to its twin. Wires can't cross.</p>
+    <p>Then walk to the bridge and check the <strong>job board</strong>. Take one job at a time, launch, and bring the pay home. The big button on the ship screen always shows the next step.</p>
+    <p>The first time each puzzle, choice or combat move comes up, a ghost finger shows what to drag or tap. Settings can replay every demo or turn them off.</p>
+  </section>
+
+  <section id="jobs">
+    <h2><span class="num">2.</span>Jobs on the board</h2>
+    <ul>
+      <li><strong>Cargo:</strong> fly the load to the drop. Something often happens on the road, and you choose what to do about it.</li>
+      <li><strong>Salvage:</strong> search a wreck hatch by hatch. Every search shakes it, and live wires shake it harder. Tap <strong>Haul out now</strong> to leave with what you're carrying; if it caves in, you drop half. You get the salvage fee either way.</li>
+      <li><strong>Bounty:</strong> ride from place to place on the map. Hot means close, warm means getting there, cold means wrong way. Each ride costs an hour of daylight; run out and they hear you coming. Then the standoff: talk them in, take their money, or draw.</li>
+      <li><strong>Repair:</strong> a wire puzzle for a customer. Finish under par for a quick-hands bonus.</li>
+    </ul>
+    <p>Each port also has a three-chapter story. The next chapter goes up on the board once you finish the one before. Story jobs carry a trophy for your cabin wall.</p>
+  </section>
+
+  <section id="road">
+    <h2><span class="num">3.</span>Road events &amp; standing</h2>
+    <p>On the road you might meet raiders, a checkpoint, a distress call, a smuggler or a storm. The card shows your choices; greyed-out ones say what they need (a spare part, credits, or Ines signed on for good).</p>
+    <p>Your <strong>standing with the law</strong> is kept separately on each planet, shown as Square, Lawful, Shady and so on. Lawful captains get cheaper fuel and upgrades and extra bounties, but old enemies come looking for them. Shady captains pay more, get offered smuggling runs, and attract bounty hunters and checkpoints. With the top cargo hold upgrade, checkpoints miss your contraband.</p>
+  </section>
+
+  <section id="fights">
+    <h2><span class="num">4.</span>Fights</h2>
+    <p>Fights are turn-based. On your turn, pick a chamber of the revolver cylinder: <strong>Shoot</strong>, <strong>Cover</strong>, <strong>Item</strong>, <strong>Talk</strong>, and the crew moves <strong>Patch</strong> and <strong>Evade</strong>. Tap anywhere as the sheriff's star locks for a clean shot, or for a perfect block when they shoot at you.</p>
+    <p>Prefer no timing? Turn on <strong>Auto-time shots and blocks</strong> in Settings. It's always on while VoiceOver is running.</p>
+    <p>Lose a fight and you can try again, or limp home and leave the job.</p>
+  </section>
+
+  <section id="crew">
+    <h2><span class="num">5.</span>Crew</h2>
+    <p>Bram (mechanic) and Ines (pilot) are aboard from the start, but each owes someone a favor. Take their crew jobs from the board at Red Mesa and they sign on for good: Bram's Patch becomes <strong>Rig</strong> (heal, then into cover) and Ines's Evade becomes <strong>Smoke</strong> (the next two shots miss). Upgrade the crew quarters and Wren, a gunhand, joins the fights.</p>
+  </section>
+
+  <section id="ship">
+    <h2><span class="num">6.</span>The ship &amp; travel</h2>
+    <p>Every job wears the engine a little. When it needs work, the ship won't launch until you rewire it. Fuel costs credits; top up from the bridge. Upgrades to the engine, galley, bridge, quarters and cargo hold each change how the game plays; open the companion panel's <strong>Upgrades</strong> list to see them.</p>
+    <p>The bridge's scanner upgrades let you set course for the other ports, from the job board's companion panel.</p>
+  </section>
+
+  <section id="duo">
+    <h2><span class="num">7.</span>iPhone Duo &amp; iPad</h2>
+    <p>On iPhone Duo, half-fold it into an L and the companion panel stands on the upright half while you play on the flat half. Open it like a book and the panel takes the left page. If the panel ends up on the flat half, tap the swap button. On iPad, the panel sits beside the game. On other iPhones it's a drawer you pull up from the bottom.</p>
+  </section>
+
+  <section id="purchase">
+    <h2><span class="num">8.</span>Full Frontier</h2>
+    <p>Red Mesa, its whole story, both crew jobs and every ship upgrade are free. <strong>Full Frontier</strong> is a one-time $1.99 purchase that opens the ice moon and the jungle port, each with its own story, with no subscription and no ads.</p>
+    <p>To buy it or restore it on a new device, open the menu (top right), then <strong>Settings &gt; Full Frontier</strong>, and use the same Apple Account you bought with.</p>
+  </section>
+
+  <section id="settings">
+    <h2><span class="num">9.</span>Settings &amp; accessibility</h2>
+    <ul>
+      <li>Sound and haptics each turn on or off in Settings.</li>
+      <li>VoiceOver reads every button, wire terminal, hatch and map place.</li>
+      <li>Reduce Motion stops the wreck's shake, the stamps' thump and the camera moves.</li>
+      <li>Text follows Dynamic Type.</li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2><span class="num">10.</span>Troubleshooting</h2>
+    <ul>
+      <li><strong>The ship won't launch:</strong> check for an engine repair or low fuel; the big button on the ship screen says which.</li>
+      <li><strong>Can't take a job:</strong> you can only carry one at a time. Finish it, or hand it back from the board before you launch.</li>
+      <li><strong>A port won't open:</strong> it needs a bridge upgrade, and the ice moon and the jungle port also need Full Frontier.</li>
+      <li><strong>Purchase not showing:</strong> use Restore purchase with the Apple Account you bought with.</li>
+      <li><strong>Progress after reinstalling:</strong> saves are stored on your device, so deleting the app clears them. Your purchase can be restored.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">11.</span>Contact</h2>
+    <p>Questions, bugs or ideas? Email and include your device model and iOS version.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=Starspur%20Support">Email Starspur Support</a>
+    <a class="btn ghost" href="/starspur/privacy/">Privacy Policy</a>
+    <p style="margin-top:12px"><strong>Email:</strong> poles_maned_1e@icloud.com</p>
+  </section>
+
+  <footer>
+    <p>Starspur: Space Western<br><a href="/starspur/">About Starspur</a> &middot; <a href="/starspur/privacy/">Privacy</a> &middot; <a href="/starspur/support/">Support</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="/#apps">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
