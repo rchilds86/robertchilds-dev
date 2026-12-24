@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Yardsong: Backyard Birds</title>
+<meta name="description" content="Help with Yardsong: logging birds, songs, feeders, reminders, widgets, iCloud sync, Full Yard and troubleshooting.">
+<link rel="canonical" href="https://robertchilds.dev/yardsong/support/">
+<meta property="og:title" content="Support | Yardsong: Backyard Birds">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Help with Yardsong: logging birds, songs, feeders, reminders, widgets, iCloud sync, Full Yard and troubleshooting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertchilds.dev/yardsong/support/">
+<meta property="og:image" content="https://robertchilds.dev/apps/icons/yardsong.png">
+<meta name="theme-color" content="#93D0EE">
+<link rel="icon" type="image/png" href="/apps/icons/yardsong.png">
+<link rel="apple-touch-icon" href="/apps/icons/yardsong.png">
+<style>
+  :root {
+    --bg: #FFF4E8; --card: #FFFFFF; --text: #3A1F35; --muted: #6A4C62; --head: #3A1F35;
+    --accent: #B3301F; --on-accent: #FFFFFF; --accent-soft: #F8E1D3; --border: #EBD5C3;
+    --serif: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #21162B; --card: #33233F; --text: #FFF1E4; --muted: #D3BFD0; --head: #FFF1E4;
+      --accent: #FF9A86; --on-accent: #21162B; --accent-soft: #4A2C43; --border: #4F3A5C;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  header { margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(58,31,53,.22); }
+  .brand span { font: 600 19px/1.2 var(--serif); color: var(--head); letter-spacing: .01em; }
+  .brand small { display: block; font: 500 12px/1.3 var(--sans); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav.pages { display: flex; gap: 8px; margin-bottom: 28px; }
+  nav.pages a { text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 15px; }
+  nav.pages a:hover { color: var(--text); border-color: var(--muted); }
+  nav.pages a.active { background: var(--head); color: var(--bg); border-color: var(--head); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.12 var(--serif); color: var(--head); margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2 { font: 600 22px/1.25 var(--serif); color: var(--head); margin: 0 0 10px; letter-spacing: -0.005em; }
+  h2 .num { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 16px 0 4px; }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 20px; margin: 8px 0 12px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font: 14px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .glance { background: #2C2453; color: #F7F6F2; border-radius: 16px; padding: 24px 26px; margin: 30px 0 34px; position: relative; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .glance { background: var(--card); border: 1px solid var(--border); } }
+  .glance::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #FFF3B0, #F6CE5A 55%, #E9B23C); opacity: .9; }
+  .glance h2 { color: #F7F6F2; font-size: 20px; margin-bottom: 12px; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; position: relative; z-index: 1; }
+  @media (min-width: 620px) { .glance ul { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
+  .glance li { margin: 0; padding-left: 26px; position: relative; font-size: 16px; }
+  .glance li::before { content: "\2715"; position: absolute; left: 0; top: 1px; color: #F08A68; font-weight: 700; }
+  .glance li.yes::before { content: "\2713"; color: #9FD3A8; }
+  .toc { margin: 0 0 30px; }
+  .toc ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; font-size: 15px; }
+  .toc li { break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; scroll-margin-top: 16px; }
+  .path { font-weight: 600; }
+  .notice { border-left: 4px solid var(--accent); background: var(--card); border-radius: 10px; padding: 18px 22px; margin-top: 30px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; margin: 6px 10px 4px 0; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 40px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" src="/apps/icons/yardsong.png" alt="" width="44" height="44"><span>Yardsong<small>Backyard Birds</small></span></div>
+    <nav class="pages" aria-label="Yardsong pages">
+      <a href="/yardsong/privacy/">Privacy</a>
+      <a href="/yardsong/support/" class="active" aria-current="page">Support</a>
+    </nav>
+    <p class="eyebrow">Support</p>
+    <h1>Help with Yardsong.</h1>
+    <p class="lede">Logging birds, songs, feeders, reminders, widgets, iCloud and Full Yard.</p>
+    <p class="meta"><span><strong>Effective Date:</strong> December 2026</span><span><strong>Developer:</strong> Robert Childs</span></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#log">Logging a bird</a></li>
+      <li><a href="#today">The Today screen</a></li>
+      <li><a href="#songs">Songs</a></li>
+      <li><a href="#feeders">Feeders and reminders</a></li>
+      <li><a href="#widgets">Widgets</a></li>
+      <li><a href="#full">Full Yard</a></li>
+      <li><a href="#sync">iCloud sync</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="start">
+    <h2><span class="num">1.</span>Getting started</h2>
+    <p>Pick your state or province, or use your approximate location once. That sets your sunrise and which birds are likely. Then choose up to two feeders, or none, and open the yard.</p>
+    <p>You can change your place any time: tap the gear, then <strong>Your yard</strong>.</p>
+  </section>
+
+  <section id="log">
+    <h2><span class="num">2.</span>Logging a bird</h2>
+    <p>Open <strong>Spot</strong>. Tap the <strong>+</strong> on a bird to log it right away, or tap the bird to open its page, where you can play its song, say how many you saw and pick a feeder.</p>
+    <ul>
+      <li><strong>Undo</strong> stays on screen for 10 seconds after you log a bird.</li>
+      <li><strong>Not on the list?</strong> Search covers all 133 birds.</li>
+      <li>Each kind of bird sits on an hour's wire once. Log it again in the same hour and it hops instead, and its visits still add up.</li>
+    </ul>
+  </section>
+
+  <section id="today">
+    <h2><span class="num">3.</span>The Today screen</h2>
+    <p>Each wire is an hour, starting at sunrise. Tap a bird to bring it forward and see its visits, then tap play to hear it. The wires empty after dark and start again before sunrise. Nothing is deleted: every visit is still in Yard.</p>
+  </section>
+
+  <section id="songs">
+    <h2><span class="num">4.</span>Songs</h2>
+    <p>106 of the 133 birds have a recording. The rest are silent because we haven't found one with a suitable license yet. If you can't hear a song, check your volume and that the sound isn't going to another speaker or headphones.</p>
+    <p>Every recording is credited under Settings, <strong>Who made this sing</strong>.</p>
+  </section>
+
+  <section id="feeders">
+    <h2><span class="num">5.</span>Feeders and reminders</h2>
+    <p>Tap a feeder to say when you filled or cleaned it and how long a fill lasts. It empties on screen over those days. Pick the feeder when you log a bird and it shows up as a visitor.</p>
+    <p>Refill and cleaning reminders are part of Full Yard. They arrive at 9 in the morning on the day they're due. If none arrive, check that notifications are on for Yardsong in the Settings app.</p>
+  </section>
+
+  <section id="widgets">
+    <h2><span class="num">6.</span>Widgets</h2>
+    <p>Widgets are part of Full Yard. Touch and hold your Home Screen or Lock Screen, tap to edit, and search for Yardsong. If a widget says it needs Full Yard after you've bought it, open Yardsong once.</p>
+  </section>
+
+  <section id="full">
+    <h2><span class="num">7.</span>Full Yard</h2>
+    <p>Full Yard is a one-time $9.99 purchase. It adds four scenes, more than two feeders, reminders, widgets, your year in birds and a spreadsheet of your log. Logging birds is free and always will be.</p>
+    <p>To restore it on a new device, tap the gear, then <strong>Restore purchase</strong>, signed in with the Apple Account you bought it with.</p>
+  </section>
+
+  <section id="sync">
+    <h2><span class="num">8.</span>iCloud sync</h2>
+    <p>Your log and feeders sync between devices that use the same Apple Account. Make sure iCloud is on for Yardsong in the Settings app, under your name, iCloud. New birds can take a few minutes to arrive. Your place, scene and settings are kept separately on each device.</p>
+  </section>
+
+  <section id="trouble">
+    <h2><span class="num">9.</span>Troubleshooting</h2>
+    <ul>
+      <li><strong>The sky looks dark in the daytime:</strong> the night wire scene is always after dark. Pick another scene, or check Sky in Settings.</li>
+      <li><strong>Sunrise looks wrong:</strong> check the place under Settings, <strong>Your yard</strong>, and your device's time zone.</li>
+      <li><strong>A bird is in the wrong list:</strong> the likely birds are an estimate from past sightings in your state or province. Search finds everything.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="num">10.</span>Contact</h2>
+    <p>Questions, bugs or ideas? Email and include your device and iOS version.</p>
+    <a class="btn" href="mailto:poles_maned_1e@icloud.com?subject=Yardsong%20Support">Email Yardsong Support</a>
+    <a class="btn ghost" href="/yardsong/privacy/">Privacy Policy</a>
+    <p style="margin-top:12px"><strong>Email:</strong> poles_maned_1e@icloud.com</p>
+  </section>
+
+  <footer>
+    <p>Yardsong: Backyard Birds<br><a href="/yardsong/privacy/">Privacy</a> &middot; <a href="/yardsong/support/">Support</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> &middot; <a href="/#apps">More apps</a></p>
+    <p>&copy; 2026 Robert Childs. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
