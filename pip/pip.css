@@ -32,8 +32,10 @@ nav a.active { background: var(--gold); color: #1b1404; border-color: var(--gold
 h1 { font-size: 34px; margin: 0 0 10px; }
 h2 { font-size: 22px; margin: 34px 0 12px; }
 h3 { font-size: 18px; margin: 0 0 6px; }
+.card > h2:first-child { font-size: 18px; margin: 0 0 6px; }
 .lede { color: var(--muted); margin: 0 0 8px; font-size: 18px; }
-.c-chips { color: var(--chips); } .c-mult { color: var(--mult); } .c-gold { color: var(--gold); } .c-green { color: var(--emerald); }
+/* Lighter text versions of the chip and mult colors, so they pass 4.5:1 on the panels */
+.c-chips { color: #6B9CFF; } .c-mult { color: #FF6B7A; } .c-gold { color: var(--gold); } .c-green { color: var(--emerald); }
 p { margin: 0 0 12px; }
 ul, ol { padding-left: 22px; margin: 0 0 12px; }
 li { margin-bottom: 6px; }

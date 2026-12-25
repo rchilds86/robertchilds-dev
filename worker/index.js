@@ -172,7 +172,7 @@ ${head}
 </head>
 <body>
 <div class="wrap">
-<div class="brand"><img src="/apps/icons/larder.png" alt="" width="36" height="36"><span>Shared from Larder</span></div>
+<header class="brand"><img src="/apps/icons/larder.png" alt="" width="36" height="36"><span>Shared from Larder</span></header>
 ${body}
 <footer><p><a href="/larder/">Larder: Pantry &amp; Recipes</a> &middot; <a href="/larder/privacy/">Privacy</a></p></footer>
 </div>
